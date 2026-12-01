@@ -11,10 +11,12 @@ use App\Models\Seat;
 use App\Models\ShowSeat;
 use App\Models\Theater;
 use App\Models\User;
+use App\Services\Payment\PaymentService;
 use Database\Seeders\DemoShowSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Collection;
 use Illuminate\Testing\TestResponse;
+use PDOException;
 use PHPUnit\Framework\Attributes\Test;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
@@ -103,6 +105,35 @@ class WebhookTest extends TestCase
         $payment = $this->makePendingPayment();
 
         $this->sendWebhook(event:'payment.captured', signature:null, orderId:'unknown')->assertStatus(204);
+
+        $this->assertStillWaitingForPayment($payment);
+    }
+
+    #[Test]
+    public function a_database_failure_during_confirmation_returns_503(): void
+    {
+        $payment = $this->makePendingPayment();
+
+        // Simulate a database failure by throwing an exception from the service.
+        $this->mock(PaymentService::class)
+            ->shouldReceive('confirmFromWebhook')
+            ->andThrow(new PDOException('SQLSTATE[HY000]: Simulated database failure'));
+        $this->sendWebhook('payment.captured', null, self::ORDER_ID)->assertStatus(503);
+
+        $this->assertStillWaitingForPayment($payment);
+    }
+
+    #[Test]
+    public function a_database_failure_during_confirmation_returns_503_and_rolls_back(): void
+    {
+        $payment = $this->makePendingPayment();
+
+        // Simulate a database failure by throwing an exception inside the transaction.
+        Booking::updating(function (){
+            throw new PDOException('SQLSTATE[HY000]: Simulated database failure in the transaction.');
+        });
+
+        $this->sendWebhook('payment.captured')->assertStatus(503);
 
         $this->assertStillWaitingForPayment($payment);
     }

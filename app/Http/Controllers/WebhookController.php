@@ -42,6 +42,8 @@ class WebhookController extends Controller
                'event' => $event,
                'error' => $th->getMessage()
             ]);
+
+            return response('Error processing webhook.Try again later.', 503);
         }
 
         return response()->noContent();
