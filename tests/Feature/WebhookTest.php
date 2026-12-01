@@ -97,6 +97,16 @@ class WebhookTest extends TestCase
         $this->assertStillWaitingForPayment($payment);
     }
 
+    #[Test]
+    public function a_webhook_for_an_unknown_order_is_acknowledged_and_changes_nothing(): void
+    {
+        $payment = $this->makePendingPayment();
+
+        $this->sendWebhook(event:'payment.captured', signature:null, orderId:'unknown')->assertStatus(204);
+
+        $this->assertStillWaitingForPayment($payment);
+    }
+
     /**
      * Why a second show? With only one show, show_seats ids (1..20) happen to equal the
      * physical seat ids (1..20), so a query that mixes them up still "works" by coincidence.
