@@ -118,7 +118,7 @@ class WebhookTest extends TestCase
         $this->mock(PaymentService::class)
             ->shouldReceive('confirmFromWebhook')
             ->andThrow(new PDOException('SQLSTATE[HY000]: Simulated database failure'));
-        $this->sendWebhook('payment.captured', null, self::ORDER_ID)->assertStatus(503);
+        $this->sendWebhook('payment.captured')->assertStatus(503);
 
         $this->assertStillWaitingForPayment($payment);
     }

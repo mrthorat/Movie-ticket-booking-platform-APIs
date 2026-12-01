@@ -38,12 +38,12 @@ class WebhookController extends Controller
                 default => null
             };
         } catch (\Throwable $th) {
-            Log::warning('Webhook processing error.', [
+            Log::error('Webhook processing error.', [
                'event' => $event,
                'error' => $th->getMessage()
             ]);
 
-            return response('Error processing webhook.Try again later.', 503);
+            return response('Error processing webhook. Try again later.', 503);
         }
 
         return response()->noContent();
