@@ -138,6 +138,26 @@ class WebhookTest extends TestCase
         $this->assertStillWaitingForPayment($payment);
     }
 
+    #[Test]
+    public function a_duplicate_captured_webhook_is_acknowledged_and_does_not_reprocess(): void
+    {
+        $payment = $this->makePendingPayment();
+        $this->sendWebhook('payment.captured')->assertNoContent();
+
+        $payment = $payment->fresh();
+        $booking = $payment->booking;
+
+        $this->travel(1)->minutes();
+
+        $this->sendWebhook('payment.captured')->assertNoContent();
+
+        $payment2 = $payment->fresh();
+        $booking2 = $payment->booking->fresh();
+        $this->assertEquals($payment->paid_at, $payment2->paid_at);
+
+        $this->assertEquals($booking->confirmed_at, $booking2->confirmed_at);
+    }
+
     /**
      * Why a second show? With only one show, show_seats ids (1..20) happen to equal the
      * physical seat ids (1..20), so a query that mixes them up still "works" by coincidence.
