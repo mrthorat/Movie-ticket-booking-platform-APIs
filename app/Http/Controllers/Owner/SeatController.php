@@ -28,18 +28,17 @@ class SeatController extends Controller
     {
         $this->authorize('viewAny', Seat::class);
 
-        $seatsCollection = $screen->seats()
-            ->orderBy('row')
-            ->orderBy('number')
-            ->without('screen')
-            ->paginate(20);
-
-        return $this->paginated(
-            $seatsCollection,
-            resourceClass: SeatResource::class
+        return $this->success(
+            data: SeatResource::collection(
+                $screen->seats()
+                ->orderBy('row')
+                ->orderBy('number')
+                ->without('screen')
+            ),
+            message: "Seats for screen"
         );
     }
-
+ 
     /**
      * Store a newly created resource in storage.
      */

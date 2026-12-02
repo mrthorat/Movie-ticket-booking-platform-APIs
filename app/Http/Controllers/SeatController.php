@@ -14,11 +14,14 @@ class SeatController extends Controller
 
     public function index(MovieShow $movieShow): JsonResponse
     {
-        return $this->paginated(
-            paginator: $movieShow->seats()
-                ->paginate(),
-            message: "Show's seat",
-            resourceClass: MovieShowSeatResource::class,
+        return $this->success(
+            data: MovieShowSeatResource::collection(
+                $movieShow->seats()
+                ->orderBy('row')
+                ->orderBy('number')
+                ->without('movieShow')
+            ),
+            message: "Show's seat"
         );
     }
 }
