@@ -72,21 +72,7 @@ class WebhookTest extends TestCase
         $this->sendWebhook('payment.captured')->assertNoContent();
 
         // ASSERT: reload from the database. Our variables still hold the OLD values.
-        $payment = $payment->fresh();
-        $booking = $payment->booking;
-
-        $this->assertSame(Payment::STATUS_CAPTURED, $payment->status);
-        $this->assertSame(self::PAYMENT_ID, $payment->gateway_payment_id);
-        $this->assertNotNull($payment->paid_at);
-
-        $this->assertSame(Booking::STATUS_CONFIRMED, $booking->status);
-        $this->assertNotNull($booking->confirmed_at);
-
-        $showSeat = $this->showSeatOf($booking);
-        $this->assertSame(ShowSeat::STATUS_BOOKED, $showSeat->status);
-        $this->assertNull($showSeat->locked_until);
-
-        $this->assertSame(BookingSeat::STATUS_CONFIRMED, $this->lineOf($booking)->status);
+        $this->assertBookingConfirmed($payment);
     }
 
     #[Test]
@@ -156,6 +142,28 @@ class WebhookTest extends TestCase
         $this->assertEquals($payment->paid_at, $payment2->paid_at);
 
         $this->assertEquals($booking->confirmed_at, $booking2->confirmed_at);
+    }
+
+    #[Test]
+    public function a_retried_webhook_succeeds_after_a_temporary_failure(): void
+    {
+        $payment = $this->makePendingPayment();
+
+        $shouldFail = true;
+        Booking::updating(function () use (&$shouldFail) {
+            if ($shouldFail) {
+                throw new PDOException('SQLSTATE[HY000]: Simulated database failure in the transaction.');
+            }
+        });
+
+        $this->sendWebhook('payment.captured')->assertStatus(503);
+        $this->assertStillWaitingForPayment($payment);
+
+        // Simulate that the database is now healthy, and the webhook is retried.
+        $shouldFail = false;
+        $this->sendWebhook('payment.captured')->assertNoContent();
+
+        $this->assertBookingConfirmed($payment);
     }
 
     /**
@@ -311,5 +319,24 @@ class WebhookTest extends TestCase
 
         $this->assertSame(ShowSeat::STATUS_LOCKED, $this->showSeatOf($booking)->status);
         $this->assertSame(BookingSeat::STATUS_PENDING, $this->lineOf($booking)->status);
+    }
+
+    private function assertBookingConfirmed(Payment $payment): void
+    {
+        $payment = $payment->fresh();
+        $booking = $payment->booking;
+
+        $this->assertSame(Payment::STATUS_CAPTURED, $payment->status);
+        $this->assertSame(self::PAYMENT_ID, $payment->gateway_payment_id);
+        $this->assertNotNull($payment->paid_at);
+
+        $this->assertSame(Booking::STATUS_CONFIRMED, $booking->status);
+        $this->assertNotNull($booking->confirmed_at);
+
+        $showSeat = $this->showSeatOf($booking);
+        $this->assertSame(ShowSeat::STATUS_BOOKED, $showSeat->status);
+        $this->assertNull($showSeat->locked_until);
+
+        $this->assertSame(BookingSeat::STATUS_CONFIRMED, $this->lineOf($booking)->status);
     }
 }
