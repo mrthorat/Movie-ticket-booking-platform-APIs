@@ -193,6 +193,16 @@ class WebhookTest extends TestCase
         $this->assertSame(ShowSeat::STATUS_AVAILABLE, $firstShowSeat->status);
     }
 
+    #[Test]
+    public function an_unparseable_body_is_acknowledged_and_changes_nothing(): void
+    {
+        $payment = $this->makePendingPayment();
+
+        $this->sendRawWebhook('{invalid json}')->assertNoContent();
+
+        $this->assertStillWaitingForPayment($payment);
+    }
+
     // ----------------------------------------------------- arrange helpers
 
     private function makeUser(): User
@@ -266,8 +276,7 @@ class WebhookTest extends TestCase
     // ----------------------------------------------------------- act helper
 
     /**
-     * Send a webhook the way Razorpay does: a raw JSON body, signed with the secret.
-     * The signature is computed over the EXACT string we send ($raw), never over the array.
+     * Build a valid Razorpay webhook body for $event and send it.
      * Pass $signature to send a wrong one.
      */
     private function sendWebhook(
@@ -283,6 +292,16 @@ class WebhookTest extends TestCase
             ]]],
         ]);
 
+        return $this->sendRawWebhook($raw, $signature);
+    }
+
+    /**
+     * Send any body the way Razorpay does: raw, signed with the secret.
+     * The signature is computed over the EXACT string we send ($raw), never over an array.
+     * Pass $signature to send a wrong one.
+     */
+    private function sendRawWebhook(string $raw, ?string $signature = null): TestResponse
+    {
         $signature ??= hash_hmac('sha256', $raw, config('razorpay.webhook.secret'));
 
         return $this->call('POST', self::WEBHOOK_URL, [], [], [], [
