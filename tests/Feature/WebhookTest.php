@@ -11,6 +11,7 @@ use App\Models\Seat;
 use App\Models\ShowSeat;
 use App\Models\Theater;
 use App\Models\User;
+use App\Services\BookingService;
 use App\Services\Payment\PaymentService;
 use Database\Seeders\DemoShowSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -203,6 +204,38 @@ class WebhookTest extends TestCase
         $this->assertStillWaitingForPayment($payment);
     }
 
+    #[Test]
+    public function a_failed_payment_webhook_fails_the_booking_and_releases_the_seat(): void
+    {
+        $payment = $this->makePendingPayment();
+
+        $this->sendWebhook('payment.failed')->assertNoContent();
+
+        $this->assertPaymentFailed($payment);
+    }
+
+    #[Test]
+    public function a_late_failed_webhook_does_not_release_a_seat_rebooked_by_another_user(): void
+    {
+        $payment = $this->makePendingPayment();
+
+        app(BookingService::class)->releaseHold($payment->booking_id, Booking::STATUS_EXPIRED);
+
+        $this->bookAs($this->makeUser(), [
+            'show_id' => $this->show->id,
+            'seats' => $this->seats(1)->map(fn (Seat $seat) => ['id' => $seat->id])->all(),
+        ])->assertOk();
+        $secondBooking = Booking::latest('id')->firstOrFail();
+
+        $this->sendWebhook('payment.failed')->assertNoContent();
+
+        $this->assertSame(Booking::STATUS_RESERVED, $secondBooking->fresh()->status);
+        $this->assertSame(ShowSeat::STATUS_LOCKED, $this->showSeatOf($secondBooking)->status);
+        $this->assertSame(BookingSeat::STATUS_PENDING, $this->lineOf($secondBooking)->status);
+
+        $this->assertSame(Booking::STATUS_EXPIRED, $payment->fresh()->booking->status);
+    }
+
     // ----------------------------------------------------- arrange helpers
 
     private function makeUser(): User
@@ -357,5 +390,20 @@ class WebhookTest extends TestCase
         $this->assertNull($showSeat->locked_until);
 
         $this->assertSame(BookingSeat::STATUS_CONFIRMED, $this->lineOf($booking)->status);
+    }
+
+    private function assertPaymentFailed(Payment $payment): void
+    {
+        $payment = $payment->fresh();
+        $booking = $payment->booking;
+
+        $this->assertSame(Payment::STATUS_FAILED, $payment->status);
+        $this->assertSame(Booking::STATUS_FAILED, $booking->status);
+
+        $showSeat = $this->showSeatOf($booking);
+        $this->assertSame(ShowSeat::STATUS_AVAILABLE, $showSeat->status);
+        $this->assertNull($showSeat->locked_until);
+
+        $this->assertSame(BookingSeat::STATUS_CANCELLED, $this->lineOf($booking)->status);
     }
 }

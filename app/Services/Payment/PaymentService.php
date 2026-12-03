@@ -6,6 +6,7 @@ use App\Models\Booking;
 use App\Models\BookingSeat;
 use App\Models\Payment;
 use App\Models\ShowSeat;
+use App\Services\BookingService;
 use App\Services\Payment\Contracts\PaymentGatewayInterface;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -14,7 +15,8 @@ use RuntimeException;
 class PaymentService
 {
     public function __construct(
-        private PaymentGatewayInterface $gateway
+        private PaymentGatewayInterface $gateway,
+        private BookingService $bookingService
     ) {
     }
 
@@ -117,8 +119,9 @@ class PaymentService
     }
 
     /**
-     * Handle a failed payment webhook.
-     * Releases seats back to available.
+     * Handle a failed payment webhook: mark the payment failed and end the booking
+     * as FAILED through BookingService::releaseHold. If the booking is no longer
+     * active (expired, cancelled), its seats are left alone.
      */
     public function handleFailure(array $payload): void
     {
@@ -128,34 +131,22 @@ class PaymentService
             return;
         }
 
-        $payment = Payment::where('gateway_order_id', $gatewayOrderId)->first();
-        if(!$payment || $payment->status !== Payment::STATUS_INITIATED){
-            return;
-        }
+        DB::transaction(function () use ($gatewayOrderId, $paymentEntity) {
+            $payment = Payment::where('gateway_order_id', $gatewayOrderId)
+                ->where('status', Payment::STATUS_INITIATED)
+                ->lockForUpdate()
+                ->first();
 
-        $booking = $payment->booking;
-        $seatIds = $booking->bookingSeats()->pluck('show_seat_id');
+            if(!$payment){
+                return;
+            }
 
-        DB::transaction(function () use ($payment, $booking, $seatIds, $paymentEntity) {
             $payment->update([
                 'status' => Payment::STATUS_FAILED,
                 'gateway_response' => $paymentEntity,
             ]);
 
-            ShowSeat::where('show_id', $booking->show_id)
-                ->whereIn('id', $seatIds)
-                ->update([
-                    'status' => ShowSeat::STATUS_AVAILABLE,
-                    'locked_until' => null,
-                ]);
-
-            $booking->bookingSeats()->update([
-                'status' => BookingSeat::STATUS_CANCELLED,
-            ]);
-            $booking->update([
-                'status' => Booking::STATUS_CANCELLED,
-            ]);
-
+            $this->bookingService->releaseHold($payment->booking_id, Booking::STATUS_FAILED);
         });
     }
 }
