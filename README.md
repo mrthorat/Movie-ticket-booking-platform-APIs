@@ -1,21 +1,20 @@
 # Movie Booking API
 
-A production-architecture REST API for a franchise-based movie ticket booking platform. Built with Laravel 11, the system handles multi-role access control, real-time seat availability, concurrent booking prevention, TMDB movie sync, and Razorpay payment processing.
+A REST API for a franchise-based movie ticket booking platform, built with Laravel. It covers theater and show management, real-time seat availability, double-booking prevention, movie data synced from TMDB, and payments through Razorpay.
 
-**Repository:** Backend API only — frontend is maintained in a separate repository.
+This repository contains the **backend API only**. The frontend lives in a separate repository.
 
 ---
 
 ## Table of Contents
 
 - [Tech Stack](#tech-stack)
-- [Architecture](#architecture)
-- [Database Schema](#database-schema)
-- [API Reference](#api-reference)
-- [Key Engineering Decisions](#key-engineering-decisions)
-- [Installation](#installation)
-- [Environment Variables](#environment-variables)
+- [How It Works](#how-it-works)
+- [Project Structure](#project-structure)
+- [Architectural Decisions](#architectural-decisions)
+- [Getting Started](#getting-started)
 - [Running Tests](#running-tests)
+- [License](#license)
 
 ---
 
@@ -23,298 +22,212 @@ A production-architecture REST API for a franchise-based movie ticket booking pl
 
 | Layer | Technology |
 |---|---|
-| Framework | Laravel 11, PHP ^8.2 |
-| Database | MySQL 8 |
-| Authentication | Laravel Sanctum |
-| Authorization | Spatie Laravel Permission |
-| Payment | Razorpay |
-| External API | TMDB (The Movie Database) |
-| Queue | Database-backed (Laravel Queue) |
-| Testing | PHPUnit 11, Mockery |
-| Containerisation | Docker, Docker Compose |
+| Framework | Laravel 13, PHP 8.3+ |
+| Database | PostgreSQL |
+| Authentication | Laravel Sanctum (token-based) |
+| Authorization | Spatie Laravel Permission + Laravel Policies |
+| Payments | Razorpay |
+| Movie data | TMDB (The Movie Database) |
+| Background work | Laravel Queue (database driver) and Scheduler |
+| Quality | PHPUnit 11, Mockery, Larastan, Pint |
 
 ---
 
-## Architecture
+## How It Works
+
+The platform has three roles:
+
+- **Admin**: manages all theaters, screens, seats and shows, and assigns theater owners.
+- **Owner**: manages only the theaters they have been assigned.
+- **User**: browses movies and shows, books seats and pays.
+
+### Booking flow
+
+1. A user selects seats for a show. The seats are **locked for 15 minutes** and the booking is **reserved**.
+2. The user starts a payment, which creates a Razorpay order. The booking moves to **payment pending**.
+3. Razorpay notifies the API through a **webhook**. A successful payment confirms the booking and marks the seats as booked. A failed payment releases the seats.
+4. If the user cancels, or the 15-minute hold runs out, the seats are released automatically.
+
+### Status lifecycles
+
+```
+Show seat:  available → locked → booked
+Booking:    reserved → payment_pending → confirmed
+                     ↘ cancelled / expired / failed (seats released)
+Payment:    initiated → captured / failed
+```
+
+---
+
+## Project Structure
 
 ```
 app/
-├── DTOs/
-│   └── MovieDTO.php             # Readonly class mapping TMDB response to internal structure
-├── Exceptions/                  # Typed domain exceptions
-│   ├── ApiAuthException.php
-│   ├── ApiConnectionException.php
-│   ├── ApiRateLimitException.php
-│   └── Booking/SeatUnavailableException.php
+├── DTOs/            # MovieDTO: the single mapping point between TMDB data and our models
+├── Exceptions/      # Typed domain and external-API exceptions
 ├── Http/
-│   ├── Controllers/             # Thin controllers — delegate to services
-│   ├── Requests/                # Input validation via Form Request classes
-│   └── Resources/               # API Resources for consistent response shaping
-├── Jobs/
-│   ├── FetchUpcomingMoviesJob.php     # Paginated TMDB sync, multi-language
-│   └── ShowSeat/
-│       ├── PopulateShowSeatsJob.php   # Bulk-inserts show_seat rows after show creation
-│       └── UnlockShowSeatsJob.php     # Releases expired seat locks every 5 minutes
-├── Models/                      # Eloquent models with typed status constants
-├── Observers/
-│   └── MovieShowObserver.php    # Dispatches PopulateShowSeatsJob on show creation
-├── Policies/
-│   ├── OwnerPolicy.php          # Base class — shared ownsTheater() ownership check
-│   ├── TheaterPolicy.php
-│   ├── ScreenPolicy.php
-│   ├── SeatPolicy.php
-│   ├── MovieShowPolicy.php
-│   └── BookingPolicy.php
-├── Repositories/
-│   ├── Contracts/MovieRepositoryInterface.php
-│   └── MovieRepository.php      # Stale check, upsert, search queries
-├── Services/
-│   ├── BookingService.php       # Seat locking, transaction, booking creation
-│   ├── MovieService.php         # DB-first fetch with API fallback
-│   ├── Payment/
-│   │   ├── Contracts/PaymentGatewayInterface.php
-│   │   ├── RazorpayService.php  # Implements PaymentGatewayInterface
-│   │   └── PaymentService.php   # Order creation and webhook confirmation
-│   └── ExternalApi/
-│       ├── Contracts/MovieApiInterface.php
-│       ├── Http/ApiClient.php   # Retry, backoff, rate-limit handling
-│       └── TmdbApiService.php
-└── Traits/
-    └── ApiResponse.php          # Standardised JSON envelope across all controllers
+│   ├── Controllers/ # Thin controllers, split into Admin/, Owner/ and user-facing
+│   ├── Requests/    # Input validation
+│   └── Resources/   # Response shaping
+├── Jobs/            # TMDB sync, show-seat population, expired-hold release
+├── Models/          # Eloquent models with status constants
+├── Observers/       # Model lifecycle hooks (e.g. a new show triggers seat population)
+├── Policies/        # Ownership-based authorization
+├── Repositories/    # Movie data access
+├── Services/        # Business logic: booking, payment, movies, theater owners
+└── Traits/          # Shared API response format
+
+routes/
+├── api.php          # Public, authentication and user routes
+├── admin.php        # /api/v1/admin/*
+├── owner.php        # /api/v1/owner/*
+└── console.php      # Scheduled jobs
 ```
 
----
-
-## Database Schema
-
-12 tables across the full booking and payment lifecycle:
-
-| Table | Purpose |
-|---|---|
-| `users` | Authentication, Spatie role assignment |
-| `movies` | TMDB-sourced data, synced periodically via background job |
-| `theaters` | Physical locations with soft deletes |
-| `theater_owners` | Pivot — assigns owners to theaters, stores `assigned_by` for audit |
-| `screens` | Screens within a theater (type, capacity) with soft deletes |
-| `seats` | Individual seats per screen (row, number, type) with soft deletes |
-| `movie_shows` | A movie scheduled on a screen at a specific time, with overlap detection |
-| `show_seats` | Availability matrix — one row per seat per show |
-| `bookings` | Booking record per user with full status lifecycle |
-| `booking_seats` | Line items — seats per booking with price snapshot at time of booking |
-| `payments` | Payment attempts with Razorpay order/payment IDs and raw webhook response |
-| `jobs` / `cache` | Laravel queue and cache drivers |
-
-**Status lifecycles:**
-
-```
-show_seats:    available → locked → booked
-bookings:      pending → reserved → payment_pending → confirmed / failed / cancelled
-booking_seats: pending → confirmed / cancelled
-payments:      initiated → captured / failed / refunded
-```
+Exception-to-JSON handling is centralized in `bootstrap/app.php`.
 
 ---
 
-## API Reference
+## Architectural Decisions
 
-### Public (no authentication required)
+### 1. Preventing double bookings
 
-| Method | Endpoint | Description |
-|---|---|---|
-| `POST` | `/api/register` | Create account, receive Sanctum token |
-| `POST` | `/api/login` | Authenticate, receive Sanctum token |
-| `POST` | `/api/webhooks/razorpay` | Razorpay webhook receiver — HMAC-SHA256 verified |
-| `GET` | `/api/movies/latest` | Paginated latest movies |
-| `GET` | `/api/movies/upcoming` | Upcoming movies |
-| `GET` | `/api/movies/search?query=` | Search by title |
-| `GET` | `/api/movies/{id}` | Single movie by TMDB ID |
+**The Problem:** Two users can try to book the same seat at the same moment. Checking availability and then saving is not enough, because both requests can pass the check before either one saves.
 
-### Authenticated — all roles (`auth:sanctum`)
-
-| Method | Endpoint | Description |
-|---|---|---|
-| `POST` | `/api/v1/logout` | Revoke current token |
-| `GET` | `/api/v1/user` | Authenticated user profile |
-| `GET` | `/api/v1/shows` | List movie shows |
-| `GET` | `/api/v1/shows/{show}` | Show detail |
-| `GET` | `/api/v1/shows/{show}/seats` | Real-time seat availability |
-| `GET` | `/api/v1/theater` | List theaters |
-
-### User role
-
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/api/v1/bookings` | My bookings |
-| `POST` | `/api/v1/bookings/confirm` | Create booking — locks selected seats |
-| `GET` | `/api/v1/bookings/{booking}` | Booking detail |
-| `DELETE` | `/api/v1/bookings/{booking}/cancel` | Cancel booking |
-| `POST` | `/api/v1/payments/initiate` | Create Razorpay order for a booking |
-| `POST` | `/api/v1/payments/verify` | Verify frontend payment signature |
-
-### Admin role — prefix `/api/v1/admin`
-
-| Resource | Endpoints |
-|---|---|
-| Theaters | Full CRUD — `/admin/theaters` |
-| Screens | Full CRUD — `/admin/theaters/{theater}/screens` |
-| Seats | Full CRUD — `/admin/theaters/{theater}/screens/{screen}/seats` |
-| Movie Shows | Full CRUD — `/admin/theaters/{theater}/movie-shows` |
-| Theater Owners | Assign / revoke — `/admin/theaters/{theater}/owners` |
-
-### Owner role — prefix `/api/v1/owner`
-
-| Resource | Endpoints |
-|---|---|
-| Theaters | Read + Update — `/owner/theaters` |
-| Screens | Full CRUD — `/owner/theaters/{theater}/screens` |
-| Seats | Full CRUD — `/owner/theaters/{theater}/screens/{screen}/seats` |
-| Movie Shows | Full CRUD — `/owner/theaters/{theater}/screens/{screen}/movie-shows` |
-
-All paginated responses include `meta` (current_page, last_page, per_page, total) and `links` (first, last, prev, next).
+**The Solution:** Booking runs inside a database transaction that takes a row lock (`SELECT ... FOR UPDATE`) on the requested seats. A second request waits for the lock, sees that the seat is no longer available, and gets a `409 Conflict`. As a final safeguard, a partial unique index on `booking_seats` allows only one pending or confirmed booking per show seat, so the database itself rejects a double booking even if the application logic has a gap.
 
 ---
 
-## Key Engineering Decisions
+### 2. One path for releasing seats
 
-### 1. Concurrent booking prevention with pessimistic locking
+**The Problem:** Seats can be released for several reasons: the user cancels, the hold expires, or the payment fails. Separate code for each case risks inconsistent behavior, such as freeing a seat that has just been confirmed.
 
-Two users selecting the same seat simultaneously is a genuine race condition. An availability check followed by a write is not enough — both requests can pass the check before either writes.
-
-`BookingService` wraps seat selection in `DB::transaction()` with `lockForUpdate()` on the targeted `show_seats` rows. The database holds an exclusive row lock until the transaction commits. A concurrent request blocks, waits, then re-reads the status and throws `SeatUnavailableException` if the seat is no longer available. This is enforced at the database level, not the application level.
-
-MySQL 8 is a deliberate requirement for this reason — SQLite ignores `FOR UPDATE` entirely, making the lock a no-op.
+**The Solution:** All three cases go through a single method, `BookingService::releaseHolds()`. It locks only bookings that are still active, releases their seats, and records the final status (`cancelled`, `expired` or `failed`). If the booking was confirmed in the meantime, nothing changes. It always locks rows in the same order to avoid deadlocks.
 
 ---
 
-### 2. Async seat population via Observer and Job
+### 3. Expiring seat holds in the background
 
-When a show is created, one `show_seat` row must be inserted for every active seat in that screen. Doing this synchronously blocks the HTTP response and fails atomically for all seats if anything goes wrong mid-insert.
+**The Problem:** Abandoned bookings would keep seats locked forever, and the cleanup must not slow down as the tables grow.
 
-`MovieShowObserver::created()` dispatches `PopulateShowSeatsJob` immediately and returns. The response is instant. The job runs on the queue worker and uses a single bulk `insertOrIgnore()` for all seats in one query — regardless of screen capacity.
-
-`insertOrIgnore()` makes the job idempotent: if the queue retries after a timeout, rows that already exist are silently skipped rather than throwing a constraint violation.
-
-The observer is registered via the `#[ObservedBy]` attribute on `MovieShow` — any code path that creates a show triggers seat population automatically, with no controller changes required.
+**The Solution:** A scheduled job (`UnlockShowSeatsJob`) runs every minute and releases expired holds in bounded batches. It uses `SKIP LOCKED`, so it never waits on a booking that a webhook is processing at that moment; the next run picks it up. A job-level lock ensures only one copy runs at a time, even with multiple queue workers. If a batch fails, the job retries its bookings one by one so a single bad record cannot block the rest.
 
 ---
 
-### 3. Payment gateway behind an interface
+### 4. Creating show seats asynchronously
 
-`PaymentService` and controllers depend on `PaymentGatewayInterface`, not `RazorpayService` directly. The interface defines: `createOrder()`, `verifySignature()`, `verifyPaymentSignature()`.
+**The Problem:** Every new show needs one seat-availability row per seat in the screen. Doing this during the HTTP request would make show creation slow.
 
-Two immediate practical benefits: tests inject a fake implementation with no real Razorpay calls, and the gateway is swappable — adding a second payment provider means writing one new class and changing one line in `AppServiceProvider`.
-
----
-
-### 4. Webhook as the authoritative payment confirmation
-
-The Razorpay checkout produces two signals: a frontend callback after the modal closes, and a server-to-server webhook. The frontend callback can be forged. The webhook is signed with HMAC-SHA256 using a secret only Razorpay and your server hold.
-
-`WebhookController` reads the raw request body with `$request->getContent()` before any parsing — re-encoding JSON can change byte order, breaking the signature. Verification uses `hash_equals()` for constant-time comparison, preventing timing attacks.
-
-`PaymentService::confirmFromWebhook()` is idempotent — Razorpay's at-least-once delivery guarantee means the same event will arrive more than once. The second call detects `status === captured` and returns without writing.
+**The Solution:** A model observer dispatches `PopulateShowSeatsJob` when a show is created, so the API responds immediately. The job inserts all rows in bulk and is safe to retry: it is unique per show, and `insertOrIgnore` skips rows that already exist.
 
 ---
 
-### 5. Policy-based authorization with clean ownership traversal
+### 5. The webhook is the source of truth for payments
 
-All owner-facing policies extend `OwnerPolicy`, which holds a single `ownsTheater(User $user, Theater $theater): bool` method. Each policy traverses its model's relationships to reach the theater — `$screen->theater`, `$seat->screen->theater`, `$movieShow->screen->theater` — rather than reading from `request()->route()`.
+**The Problem:** The frontend reports payment success after checkout, but that signal can be forged or lost. Razorpay webhooks can also arrive more than once, or fail to process temporarily.
 
-This keeps policies testable outside HTTP context. `Gate::allows('update', $screen)` works identically in a controller, a job, or a test. `Screen` declares `protected $with = ['theater']`, so the traversal in `ScreenPolicy` fires zero additional queries.
-
----
-
-### 6. TMDB integration with typed exceptions and DB-first strategy
-
-`ApiClient` wraps all HTTP calls with typed exceptions: `ApiAuthException` (do not retry), `ApiConnectionException` (retry with backoff), `ApiRateLimitException` (carries `retryAfterMs` from the `Retry-After` header).
-
-`MovieService` uses DB-first: return cached data if fresh, refetch if stale, serve stale data on API failure, only throw when both sources are unavailable. TMDB downtime does not take down the movie listing.
-
-`MovieDTO` is the single boundary between TMDB and the application. Every TMDB field name appears once, in `MovieDTO::fromTmdb()`. If TMDB renames a field, one line changes.
+**The Solution:** Only the signed Razorpay webhook confirms a booking. The signature is verified against the raw request body with a constant-time comparison. Processing is idempotent: a payment that is already captured is not processed again. If processing fails, the API returns `503` so that Razorpay retries the delivery later.
 
 ---
 
-## Installation
+### 6. Payment gateway behind an interface
 
-The API is available at `http://localhost/api`.
+**The Problem:** Coupling business logic directly to Razorpay would make it hard to test and hard to add another provider.
 
-**Without Docker (requires local MySQL):**
+**The Solution:** Services depend on `PaymentGatewayInterface`, and Razorpay is one implementation bound in `AppServiceProvider`. Tests can use a fake gateway, and adding a provider means writing one new class.
+
+---
+
+### 7. Role- and ownership-based authorization
+
+**The Problem:** Roles alone are not enough. An owner should manage *their own* theaters, not every theater on the platform.
+
+**The Solution:** Spatie roles and permissions control access at the route level (admin, owner, user). Laravel Policies then check ownership for each resource. All owner policies extend a shared `OwnerPolicy`, which follows model relationships (seat → screen → theater) to reach the theater. Because policies do not depend on the HTTP request, the same rules work in controllers, jobs and tests.
+
+---
+
+### 8. Resilient movie data from TMDB
+
+**The Problem:** Movie listings depend on an external API that can be slow, rate-limited or down.
+
+**The Solution:** A scheduled job syncs movies from TMDB into the local database, and the API serves listings from the database first. When a movie is stale, the API refetches it from TMDB. If TMDB is unavailable, the API serves the stale copy instead. Typed exceptions separate errors that are worth retrying (connection issues, rate limits) from errors that are not (an invalid API key). `MovieDTO` is the only place that knows TMDB's field names.
+
+---
+
+### 9. Consistent API responses
+
+**The Problem:** Clients need a predictable response shape for both success and error cases.
+
+**The Solution:** Controllers use a shared `ApiResponse` trait for success responses, and all exceptions are converted to the same JSON format (`status`, `message`, `errors`) in one place in `bootstrap/app.php`.
+
+---
+
+### 10. Testing against a real database
+
+**The Problem:** The booking guarantees rely on PostgreSQL features (row locks, `SKIP LOCKED` and partial indexes) that an in-memory SQLite database does not support.
+
+**The Solution:** The test suite runs against a real PostgreSQL database, so tests exercise the same locking and constraint behavior as production.
+
+---
+
+## Getting Started
+
+**Requirements:** PHP 8.3+, Composer, PostgreSQL.
 
 ```bash
 composer install
 cp .env.example .env
-# Configure DB_* variables for your local MySQL instance
 php artisan key:generate
-php artisan migrate --seed
-
-# Run in separate terminals:
-php artisan serve
-php artisan queue:work
-php artisan schedule:work
 ```
 
-**Production scheduler** — add one cron entry on the server:
+Edit `.env` and set:
+
+- `DB_*`: your PostgreSQL credentials (the defaults assume a local server on port `5432`)
+- `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`: from the Razorpay dashboard
+- `MOVIES_DB_API_KEY`: your TMDB API key
+
+Then set up the database and start the services, each in its own terminal:
+
+```bash
+php artisan migrate --seed
+
+php artisan serve          # the API
+php artisan queue:work     # background jobs
+php artisan schedule:work  # scheduled jobs (TMDB sync, expired-hold release)
+```
+
+In production, replace `schedule:work` with a single cron entry:
 
 ```
 * * * * * php artisan schedule:run
 ```
 
-This single entry manages all scheduled jobs: TMDB sync and seat lock release.
+### Seeded accounts
 
----
+`php artisan migrate --seed` creates one account per role, all with the password `Password@1`:
 
-## Environment Variables
+| Role | Email |
+|---|---|
+| Admin | admin2@portal.me |
+| Owner | theater.owner@portal.me |
+| User | user@portal.me |
 
-```env
-APP_KEY=                        # Run: php artisan key:generate
-APP_ENV=local                   # Set to 'production' on the server
-APP_DEBUG=false                 # Must be false in production
-
-# Database — use service name 'mysql' when running via Docker
-DB_CONNECTION=mysql
-DB_HOST=mysql
-DB_DATABASE=movie_booking
-DB_USERNAME=laravel
-DB_PASSWORD=secret
-
-QUEUE_CONNECTION=database
-
-# TMDB — themoviedb.org → Settings → API
-TMDB_API_KEY=
-TMDB_BASE_URL=https://api.themoviedb.org/3
-
-# Razorpay API keys — dashboard.razorpay.com → Settings → API Keys
-RAZORPAY_KEY_ID=
-RAZORPAY_KEY_SECRET=
-# Razorpay webhook secret — dashboard.razorpay.com → Settings → Webhooks
-RAZORPAY_WEBHOOK_SECRET=
-
-MAIL_MAILER=log                 # Change to 'resend' or SMTP for production
-```
+These accounts are for local development only.
 
 ---
 
 ## Running Tests
 
+Tests need a PostgreSQL database named `test`. Copy `.env.testing.example` to `.env.testing`, adjust the connection details, and then run:
+
 ```bash
 php artisan test
 ```
 
-| Test class | Coverage |
-|---|---|
-| `AuthTest` | Login returns token; unauthenticated requests are rejected |
-| `FetchUpcomingMoviesJobTest` | DTO field mapping; batch upsert; empty page stops gracefully; malformed movie skipped without aborting batch; language code flows to API call |
-
-`FetchUpcomingMoviesJobTest` stubs `MovieApiInterface` with Mockery and asserts against a real database — giving isolation from the HTTP layer and integration coverage of the repository and job.
+The suite covers booking and seat locking, cancellation, hold expiry, webhook handling (valid, duplicate, failed, retried and malformed webhooks), authentication, and the TMDB sync job.
 
 ---
 
-## Seeded Test Accounts
+## License
 
-After `php artisan migrate --seed`:
-
-| Role | Email | Password |
-|---|---|---|
-| Admin | admin@example.com | password |
-| Owner | owner@example.com | password |
-| User | user@example.com | password |
+This project is released under the [MIT License](LICENSE).
