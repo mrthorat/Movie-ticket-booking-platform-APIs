@@ -4,12 +4,15 @@ A REST API for a franchise-based movie ticket booking platform, built with Larav
 
 This repository contains the **backend API only**. The frontend lives in a separate repository.
 
+**[API documentation](https://mrthorat.github.io/Movie-ticket-booking-platform-APIs/api/)**: every endpoint grouped by role, with example requests and real responses. Also available as a [Postman collection](https://mrthorat.github.io/Movie-ticket-booking-platform-APIs/api/collection.json) and an [OpenAPI spec](https://mrthorat.github.io/Movie-ticket-booking-platform-APIs/api/openapi.yaml).
+
 ---
 
 ## Table of Contents
 
 - [Tech Stack](#tech-stack)
 - [How It Works](#how-it-works)
+- [API Documentation](#api-documentation)
 - [Project Structure](#project-structure)
 - [Architectural Decisions](#architectural-decisions)
 - [Getting Started](#getting-started)
@@ -30,6 +33,7 @@ This repository contains the **backend API only**. The frontend lives in a separ
 | Movie data | TMDB (The Movie Database) |
 | Background work | Laravel Queue (database driver) and Scheduler |
 | Quality | PHPUnit 11, Mockery, Larastan, Pint |
+| API docs | Scribe, published with GitHub Pages |
 
 ---
 
@@ -59,6 +63,27 @@ Payment:    initiated → captured / failed
 
 ---
 
+## API Documentation
+
+The full reference is published at **[mrthorat.github.io/Movie-ticket-booking-platform-APIs/api](https://mrthorat.github.io/Movie-ticket-booking-platform-APIs/api/)**. Endpoints are grouped by who can call them (Public, All roles, User, Owner, Admin), then by module.
+
+- **Postman:** import the [collection](https://mrthorat.github.io/Movie-ticket-booking-platform-APIs/api/collection.json).
+- **OpenAPI 3:** use the [spec](https://mrthorat.github.io/Movie-ticket-booking-platform-APIs/api/openapi.yaml) with Swagger UI, Insomnia or a client generator.
+
+**Authentication:** `POST /api/login` returns a token. Send it as `Authorization: Bearer <token>`. Tokens expire after 24 hours. Login and register are limited to 10 requests per minute per IP.
+
+### Regenerating the docs
+
+[Scribe](https://scribe.knuckles.wtf) builds the docs from controller attributes into `docs/api/`, which is committed and served by GitHub Pages. To record real responses, Scribe calls the user-facing GET endpoints, so it needs a token for a seeded `user` account. Against a seeded local database, create a temporary token, generate, then revoke it (Git Bash or another POSIX shell):
+
+```bash
+TOKEN=$(php artisan tinker --execute='echo App\Models\User::where("email","user@portal.me")->firstOrFail()->createToken("scribe-docs")->plainTextToken;')
+SCRIBE_AUTH_KEY="$TOKEN" php artisan scribe:generate
+php artisan tinker --execute='Laravel\Sanctum\PersonalAccessToken::where("name","scribe-docs")->delete();'
+```
+
+---
+
 ## Project Structure
 
 ```
@@ -82,6 +107,9 @@ routes/
 ├── admin.php        # /api/v1/admin/*
 ├── owner.php        # /api/v1/owner/*
 └── console.php      # Scheduled jobs
+
+docs/api/            # Generated API docs, served by GitHub Pages
+storage/responses/   # Captured example responses used in the docs
 ```
 
 Exception-to-JSON handling is centralized in `bootstrap/app.php`.
@@ -158,7 +186,7 @@ Exception-to-JSON handling is centralized in `bootstrap/app.php`.
 
 **The Problem:** Clients need a predictable response shape for both success and error cases.
 
-**The Solution:** Controllers use a shared `ApiResponse` trait for success responses, and all exceptions are converted to the same JSON format (`status`, `message`, `errors`) in one place in `bootstrap/app.php`.
+**The Solution:** Controllers use a shared `ApiResponse` trait for success responses, and exceptions are converted to the same JSON format (`status`, `message`, `errors`) in one place in `bootstrap/app.php`. Validation errors (422) and rate-limit errors (429) keep Laravel's standard shape.
 
 ---
 
@@ -204,7 +232,7 @@ In production, replace `schedule:work` with a single cron entry:
 
 ### Seeded accounts
 
-`php artisan migrate --seed` creates one account per role, all with the password `Password@1`:
+`php artisan migrate --seed` creates sample theaters, a demo show with 20 seats ready to book, and one account per role, all with the password `Password@1`:
 
 | Role | Email |
 |---|---|
@@ -224,7 +252,7 @@ Tests need a PostgreSQL database named `test`. Copy `.env.testing.example` to `.
 php artisan test
 ```
 
-The suite covers booking and seat locking, cancellation, hold expiry, webhook handling (valid, duplicate, failed, retried and malformed webhooks), authentication, and the TMDB sync job.
+The suite covers booking and seat locking, cancellation, hold expiry, webhook handling (valid, duplicate, failed, retried and malformed webhooks), authentication (including token expiry and login rate limiting), and the TMDB sync job.
 
 ---
 
