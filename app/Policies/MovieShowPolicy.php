@@ -33,7 +33,7 @@ class MovieShowPolicy extends OwnerPolicy
      */
     public function view(User $user, MovieShow $movieShow): bool
     {
-        return false;
+        return $this->ownsCurrentTheater($user, $movieShow->screen->theater);
     }
 
     /**
