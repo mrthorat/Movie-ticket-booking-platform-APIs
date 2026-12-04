@@ -9,11 +9,6 @@ use Illuminate\Validation\Validator;
 
 class StoreBookingRequest extends FormRequest
 {
-    public function __construct(
-        private BookingService $bookingService,
-    ) {
-    }
-
     /**
      * Determine if the user is authorized to make this request.
      */
@@ -36,11 +31,11 @@ class StoreBookingRequest extends FormRequest
         ];
     }
 
-    public function after(): array
+    public function after(BookingService $bookingService): array
     {
         return [
-            function (Validator $validator) {
-                if (!$this->bookingService
+            function (Validator $validator) use ($bookingService) {
+                if (!$bookingService
                     ->areSeatsAvailable(
                         $this->integer('show_id'),
                         collect($this->input('seats'))
