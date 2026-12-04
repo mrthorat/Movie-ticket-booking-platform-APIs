@@ -142,15 +142,15 @@ return Application::configure(basePath: dirname(__DIR__))
             return response()->json([
                 'status' => false,
                 'message' => $debug
-                    ? 'Something went wrong. Please try again later.'
-                    : $exception->getMessage(),
+                    ? $exception->getMessage()
+                    : 'Something went wrong. Please try again later.',
                 'errors'  => $debug
-                    ? null
-                    : [
+                    ? [
                         'exception' => get_class($exception),
                         'file'      => $exception->getFile(),
                         'line'      => $exception->getLine(),
-                    ],
+                    ]
+                    : null,
             ], 500);
         });
 
