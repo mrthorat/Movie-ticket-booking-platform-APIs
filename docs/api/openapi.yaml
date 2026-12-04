@@ -1,0 +1,3117 @@
+openapi: 3.0.3
+info:
+  title: 'Movie Ticket Booking Platform APIs'
+  description: 'REST API for Movie Ticket Booking Platform. This API allows users to browse movies, view showtimes, book tickets, and manage their bookings.'
+  version: 1.0.0
+servers:
+  -
+    url: 'http://localhost:8000'
+tags:
+  -
+    name: Endpoints
+    description: ''
+components:
+  securitySchemes:
+    default:
+      type: http
+      scheme: bearer
+      description: 'Get a token from <code>POST /api/login</code>.'
+security:
+  -
+    default: []
+paths:
+  /api/register:
+    post:
+      summary: 'Handle the incoming request.'
+      operationId: handleTheIncomingRequest
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'Must match the regex /^[a-zA-z ]+$/. Must be at least 1 character. Must not be greater than 255 characters.'
+                  example: b
+                email:
+                  type: string
+                  description: 'Must be a valid email address.'
+                  example: zbailey@example.net
+                password:
+                  type: string
+                  description: 'Must not be greater than 36 characters.'
+                  example: '-0pBNvYgxw'
+              required:
+                - name
+                - email
+                - password
+  /api/login:
+    post:
+      summary: 'Create and store an auth token.'
+      operationId: createAndStoreAnAuthToken
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  description: 'Must be a valid email address. Must match an existing stored value.'
+                  example: gbailey@example.net
+                password:
+                  type: string
+                  description: ''
+                  example: '|]|{+-'
+              required:
+                - email
+                - password
+  /api/webhooks/razorpay:
+    post:
+      summary: 'Handle the incoming request.'
+      operationId: handleTheIncomingRequest
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+  /api/movies/latest:
+    get:
+      summary: "GET /movies/latest/{page?}\nReturns latest released movies from DB."
+      operationId: gETmovieslatestpageReturnsLatestReleasedMoviesFromDB
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Latest movies'
+                  data:
+                    -
+                      id: 1
+                      external_id: 900000001
+                      title: 'Demo Movie'
+                      poster_path: null
+                      genres:
+                        - Drama
+                      rating: '7.5'
+                      original_language: en
+                      overview: 'A demo movie for local development.'
+                      release_date: '2026-10-17'
+                      created_at: '2026-10-24T23:54:07+00:00'
+                      updated_at: '2026-10-24T23:54:07+00:00'
+                  meta:
+                    current_page: 1
+                    last_page: 1
+                    per_page: 20
+                    total: 1
+                    from: 1
+                    to: 1
+                  links:
+                    first: 'http://localhost:8000/api/movies/latest?page=1'
+                    last: 'http://localhost:8000/api/movies/latest?page=1'
+                    prev: null
+                    next: null
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Latest movies'
+                  data:
+                    type: array
+                    example:
+                      -
+                        id: 1
+                        external_id: 900000001
+                        title: 'Demo Movie'
+                        poster_path: null
+                        genres:
+                          - Drama
+                        rating: '7.5'
+                        original_language: en
+                        overview: 'A demo movie for local development.'
+                        release_date: '2026-10-17'
+                        created_at: '2026-10-24T23:54:07+00:00'
+                        updated_at: '2026-10-24T23:54:07+00:00'
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 1
+                        external_id:
+                          type: integer
+                          example: 900000001
+                        title:
+                          type: string
+                          example: 'Demo Movie'
+                        poster_path:
+                          type: string
+                          example: null
+                          nullable: true
+                        genres:
+                          type: array
+                          example:
+                            - Drama
+                          items:
+                            type: string
+                        rating:
+                          type: string
+                          example: '7.5'
+                        original_language:
+                          type: string
+                          example: en
+                        overview:
+                          type: string
+                          example: 'A demo movie for local development.'
+                        release_date:
+                          type: string
+                          example: '2026-10-17'
+                        created_at:
+                          type: string
+                          example: '2026-10-24T23:54:07+00:00'
+                        updated_at:
+                          type: string
+                          example: '2026-10-24T23:54:07+00:00'
+                  meta:
+                    type: object
+                    properties:
+                      current_page:
+                        type: integer
+                        example: 1
+                      last_page:
+                        type: integer
+                        example: 1
+                      per_page:
+                        type: integer
+                        example: 20
+                      total:
+                        type: integer
+                        example: 1
+                      from:
+                        type: integer
+                        example: 1
+                      to:
+                        type: integer
+                        example: 1
+                  links:
+                    type: object
+                    properties:
+                      first:
+                        type: string
+                        example: 'http://localhost:8000/api/movies/latest?page=1'
+                      last:
+                        type: string
+                        example: 'http://localhost:8000/api/movies/latest?page=1'
+                      prev:
+                        type: string
+                        example: null
+                        nullable: true
+                      next:
+                        type: string
+                        example: null
+                        nullable: true
+      tags:
+        - Endpoints
+  /api/movies/upcoming:
+    get:
+      summary: "GET /movies/upcoming/{page?}\nReturns upcoming movies — DB first, API fallback."
+      operationId: gETmoviesupcomingpageReturnsUpcomingMoviesDBFirstAPIFallback
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Upcoming movies'
+                  data:
+                    -
+                      id: 40
+                      external_id: 1528721
+                      title: 'Castration Movie ⅗ Year of the Hyaena'
+                      poster_path: /eK37SoEOj1P2RRSBifoHPueUcuh.jpg
+                      genres:
+                        - 35
+                        - 18
+                      rating: '0.0'
+                      original_language: en
+                      overview: 'Michaela tries to be a good person.'
+                      release_date: '2026-12-06'
+                      created_at: '2026-12-04T17:29:08+00:00'
+                      updated_at: '2026-12-04T17:29:08+00:00'
+                    -
+                      id: 30
+                      external_id: 1391239
+                      title: 'The Debut'
+                      poster_path: /qk8qWJxM9hZSbSjSoEz0LAzcoPb.jpg
+                      genres:
+                        - 10402
+                        - 35
+                        - 18
+                      rating: '0.0'
+                      original_language: en
+                      overview: 'When Mona Friedman is cast in a bit part at a small community theater, she transforms from a shy, unassuming housewife into a zealous method actor willing to do anything to protect the artistic integrity of her marginal role—even if it means waging war against the show’s domineering director.'
+                      release_date: '2026-12-10'
+                      created_at: '2026-12-04T17:29:08+00:00'
+                      updated_at: '2026-12-04T17:29:08+00:00'
+                    -
+                      id: 33
+                      external_id: 1532610
+                      title: Ink
+                      poster_path: /aZECpoGsveEXtxogaz0GMiyVB6n.jpg
+                      genres:
+                        - 18
+                        - 36
+                      rating: '0.0'
+                      original_language: en
+                      overview: 'After buying a struggling British tabloid in 1969, mogul Rupert Murdoch and editor Larry Lamb band together a group of misfits and visionaries to reshape the image of the news industry as we know it.'
+                      release_date: '2026-12-10'
+                      created_at: '2026-12-04T17:29:08+00:00'
+                      updated_at: '2026-12-04T17:29:08+00:00'
+                    -
+                      id: 34
+                      external_id: 1515392
+                      title: 'Bad Day'
+                      poster_path: /sWtEGYtjxdWnStGDObst0QQK7Ij.jpg
+                      genres:
+                        - 35
+                        - 28
+                      rating: '0.0'
+                      original_language: en
+                      overview: 'On one of the worst and wildest days of her life, single mom Joy fights to keep one little promise to her daughter.'
+                      release_date: '2026-12-11'
+                      created_at: '2026-12-04T17:29:08+00:00'
+                      updated_at: '2026-12-04T17:29:08+00:00'
+                    -
+                      id: 35
+                      external_id: 1370191
+                      title: 'Tender Loving Care'
+                      poster_path: /ritUkpIiQU1IofeQdG4RFMrSu9J.jpg
+                      genres:
+                        - 18
+                        - 35
+                      rating: '0.0'
+                      original_language: en
+                      overview: "Amy, a government child protection worker, moves back with her upbeat best friend Rosie, a social services officer facing daily anger and resentment. Amy's aging parents worry about her happiness while dealing with their own crisis."
+                      release_date: '2026-12-11'
+                      created_at: '2026-12-04T17:29:08+00:00'
+                      updated_at: '2026-12-04T17:29:08+00:00'
+                    -
+                      id: 39
+                      external_id: 1473784
+                      title: Bunker
+                      poster_path: /fF2R0jc9h73cgd59KRWzWQnBN8J.jpg
+                      genres:
+                        - 18
+                        - 53
+                      rating: '0.0'
+                      original_language: en
+                      overview: 'When an architect accepts a morally ambiguous project — building a survivalist bunker for a tech billionaire — his wife of 17 years begins to question their relationship.'
+                      release_date: '2026-12-11'
+                      created_at: '2026-12-04T17:29:08+00:00'
+                      updated_at: '2026-12-04T17:29:08+00:00'
+                    -
+                      id: 38
+                      external_id: 1389765
+                      title: 'Batman: Knightfall Part 2: Knightquest'
+                      poster_path: /9jGwTCEYaOg3xxnKFaL5ukVexLp.jpg
+                      genres:
+                        - 16
+                        - 28
+                        - 12
+                      rating: '0.0'
+                      original_language: en
+                      overview: 'Batman lies broken at the hands of the villainous mastermind Bane. With Bruce Wayne paralyzed from the waist down and unable to continue as Batman, a new successor must be chosen to defend Gotham City. Jean-Paul Valley, the man also known as Azrael, must take up the mantle of the Batman. But will his more violent methods be enough to stop Bane?'
+                      release_date: '2026-12-15'
+                      created_at: '2026-12-04T17:29:08+00:00'
+                      updated_at: '2026-12-04T17:29:08+00:00'
+                    -
+                      id: 22
+                      external_id: 1003596
+                      title: 'Avengers: Doomsday'
+                      poster_path: /sLYCyO58UvBuBtbHTQjPCCgJ4dG.jpg
+                      genres:
+                        - 878
+                        - 28
+                        - 12
+                      rating: '0.0'
+                      original_language: en
+                      overview: "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered."
+                      release_date: '2026-12-17'
+                      created_at: '2026-12-04T17:29:08+00:00'
+                      updated_at: '2026-12-04T17:29:08+00:00'
+                    -
+                      id: 23
+                      external_id: 1170608
+                      title: 'Dune: Part Three'
+                      poster_path: /d43fvHQsIMa4kpyhKXw0haEJIvI.jpg
+                      genres:
+                        - 878
+                        - 12
+                      rating: '0.0'
+                      original_language: en
+                      overview: 'Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.'
+                      release_date: '2026-12-18'
+                      created_at: '2026-12-04T17:29:08+00:00'
+                      updated_at: '2026-12-04T17:29:08+00:00'
+                    -
+                      id: 26
+                      external_id: 1421903
+                      title: Werwulf
+                      poster_path: /imnkSt4PSQpxIuyiRpJCiLk3SZz.jpg
+                      genres:
+                        - 27
+                        - 14
+                      rating: '0.0'
+                      original_language: en
+                      overview: 'A harrowing tale of devotion, damnation and the devil within.'
+                      release_date: '2026-12-24'
+                      created_at: '2026-12-04T17:29:08+00:00'
+                      updated_at: '2026-12-04T17:29:08+00:00'
+                    -
+                      id: 31
+                      external_id: 1372443
+                      title: 'Mr. Irrelevant'
+                      poster_path: /v9xESDLVKXw9CqzbzA7MNWs1ROT.jpg
+                      genres:
+                        - 18
+                      rating: '0.0'
+                      original_language: en
+                      overview: 'The last player selected in the 1983 NFL draft by the New York Giants, underdog John Tuggle defies expectations on and off the field for head coach Bill Parcells, his newfound love, and his team, proving that remarkable hope and perseverance can transcend even the greatest challenges.'
+                      release_date: '2026-12-25'
+                      created_at: '2026-12-04T17:29:08+00:00'
+                      updated_at: '2026-12-04T17:29:08+00:00'
+                    -
+                      id: 24
+                      external_id: 1260649
+                      title: 'Jumanji: Open World'
+                      poster_path: /ntjF2gemedf3ZcWzARGt6cuZlnJ.jpg
+                      genres:
+                        - 12
+                        - 35
+                        - 14
+                      rating: '0.0'
+                      original_language: en
+                      overview: 'Our heroes have escaped the ever-changing jungles of Jumanji before, but this time, the game comes home—as Jumanji breaks free of its console, unleashing its chaos into our world.'
+                      release_date: '2026-12-25'
+                      created_at: '2026-12-04T17:29:08+00:00'
+                      updated_at: '2026-12-04T17:29:08+00:00'
+                    -
+                      id: 28
+                      external_id: 1492198
+                      title: Artificial
+                      poster_path: /zxsXhi17ItiLakD3mDFgU1C6SFf.jpg
+                      genres:
+                        - 36
+                        - 18
+                        - 35
+                      rating: '0.0'
+                      original_language: en
+                      overview: "In November 2023, amidst the height of a global AI boom, OpenAI co-founder Ilya Sutskever teamed with the company board to make one of the defining decisions that has drastically reshaped the company as we know it, the firing of current CEO Sam Altman. This controversial decision would lead to immense backlash, ultimately resulting in Altman's return five days later."
+                      release_date: '2026-12-25'
+                      created_at: '2026-12-04T17:29:08+00:00'
+                      updated_at: '2026-12-04T17:29:08+00:00'
+                    -
+                      id: 29
+                      external_id: 1600653
+                      title: 'The 12 Dates of Christmas'
+                      poster_path: /w82vKEoYNZ9SxYxvccxO85CnZKE.jpg
+                      genres:
+                        - 35
+                        - 10749
+                      rating: '0.0'
+                      original_language: en
+                      overview: 'Christina Walker, a successful shop owner who has devoted her energy to her career at the expense of her dating life, goes on 12 dates in the 12 weeks leading up to Christmas hoping to find Mr. Right.'
+                      release_date: '2026-12-31'
+                      created_at: '2026-12-04T17:29:08+00:00'
+                      updated_at: '2026-12-04T17:29:08+00:00'
+                    -
+                      id: 41
+                      external_id: 1380163
+                      title: Pendulum
+                      poster_path: /shu3m0eShymGekTJW3X5ffEhlLB.jpg
+                      genres:
+                        - 27
+                        - 9648
+                      rating: '0.0'
+                      original_language: en
+                      overview: "A couple, journeys to a retreat in New Mexico seeking healing. Patrick grows skeptical of the retreat's leader as Abigail falls under her influence. They wonder if the group's practices offer genuine healing or conceal a terrifying truth."
+                      release_date: '2026-12-31'
+                      created_at: '2026-12-04T17:29:08+00:00'
+                      updated_at: '2026-12-04T17:29:08+00:00'
+                    -
+                      id: 25
+                      external_id: 1300926
+                      title: 'The Angry Birds Movie 3'
+                      poster_path: /xyml31x5gu23tOMIFJ43XO4aTD6.jpg
+                      genres:
+                        - 12
+                        - 16
+                        - 35
+                        - 10751
+                      rating: '0.0'
+                      original_language: en
+                      overview: 'Red faces his greatest challenge yet—surviving fatherhood… while saving the world.'
+                      release_date: '2027-01-01'
+                      created_at: '2026-12-04T17:29:08+00:00'
+                      updated_at: '2026-12-04T17:29:08+00:00'
+                  meta:
+                    current_page: 1
+                    last_page: 1
+                    per_page: 20
+                    total: 16
+                    from: 1
+                    to: 16
+                  links:
+                    first: 'http://localhost:8000/api/movies/upcoming?page=1'
+                    last: 'http://localhost:8000/api/movies/upcoming?page=1'
+                    prev: null
+                    next: null
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Upcoming movies'
+                  data:
+                    type: array
+                    example:
+                      -
+                        id: 40
+                        external_id: 1528721
+                        title: 'Castration Movie ⅗ Year of the Hyaena'
+                        poster_path: /eK37SoEOj1P2RRSBifoHPueUcuh.jpg
+                        genres:
+                          - 35
+                          - 18
+                        rating: '0.0'
+                        original_language: en
+                        overview: 'Michaela tries to be a good person.'
+                        release_date: '2026-12-06'
+                        created_at: '2026-12-04T17:29:08+00:00'
+                        updated_at: '2026-12-04T17:29:08+00:00'
+                      -
+                        id: 30
+                        external_id: 1391239
+                        title: 'The Debut'
+                        poster_path: /qk8qWJxM9hZSbSjSoEz0LAzcoPb.jpg
+                        genres:
+                          - 10402
+                          - 35
+                          - 18
+                        rating: '0.0'
+                        original_language: en
+                        overview: 'When Mona Friedman is cast in a bit part at a small community theater, she transforms from a shy, unassuming housewife into a zealous method actor willing to do anything to protect the artistic integrity of her marginal role—even if it means waging war against the show’s domineering director.'
+                        release_date: '2026-12-10'
+                        created_at: '2026-12-04T17:29:08+00:00'
+                        updated_at: '2026-12-04T17:29:08+00:00'
+                      -
+                        id: 33
+                        external_id: 1532610
+                        title: Ink
+                        poster_path: /aZECpoGsveEXtxogaz0GMiyVB6n.jpg
+                        genres:
+                          - 18
+                          - 36
+                        rating: '0.0'
+                        original_language: en
+                        overview: 'After buying a struggling British tabloid in 1969, mogul Rupert Murdoch and editor Larry Lamb band together a group of misfits and visionaries to reshape the image of the news industry as we know it.'
+                        release_date: '2026-12-10'
+                        created_at: '2026-12-04T17:29:08+00:00'
+                        updated_at: '2026-12-04T17:29:08+00:00'
+                      -
+                        id: 34
+                        external_id: 1515392
+                        title: 'Bad Day'
+                        poster_path: /sWtEGYtjxdWnStGDObst0QQK7Ij.jpg
+                        genres:
+                          - 35
+                          - 28
+                        rating: '0.0'
+                        original_language: en
+                        overview: 'On one of the worst and wildest days of her life, single mom Joy fights to keep one little promise to her daughter.'
+                        release_date: '2026-12-11'
+                        created_at: '2026-12-04T17:29:08+00:00'
+                        updated_at: '2026-12-04T17:29:08+00:00'
+                      -
+                        id: 35
+                        external_id: 1370191
+                        title: 'Tender Loving Care'
+                        poster_path: /ritUkpIiQU1IofeQdG4RFMrSu9J.jpg
+                        genres:
+                          - 18
+                          - 35
+                        rating: '0.0'
+                        original_language: en
+                        overview: "Amy, a government child protection worker, moves back with her upbeat best friend Rosie, a social services officer facing daily anger and resentment. Amy's aging parents worry about her happiness while dealing with their own crisis."
+                        release_date: '2026-12-11'
+                        created_at: '2026-12-04T17:29:08+00:00'
+                        updated_at: '2026-12-04T17:29:08+00:00'
+                      -
+                        id: 39
+                        external_id: 1473784
+                        title: Bunker
+                        poster_path: /fF2R0jc9h73cgd59KRWzWQnBN8J.jpg
+                        genres:
+                          - 18
+                          - 53
+                        rating: '0.0'
+                        original_language: en
+                        overview: 'When an architect accepts a morally ambiguous project — building a survivalist bunker for a tech billionaire — his wife of 17 years begins to question their relationship.'
+                        release_date: '2026-12-11'
+                        created_at: '2026-12-04T17:29:08+00:00'
+                        updated_at: '2026-12-04T17:29:08+00:00'
+                      -
+                        id: 38
+                        external_id: 1389765
+                        title: 'Batman: Knightfall Part 2: Knightquest'
+                        poster_path: /9jGwTCEYaOg3xxnKFaL5ukVexLp.jpg
+                        genres:
+                          - 16
+                          - 28
+                          - 12
+                        rating: '0.0'
+                        original_language: en
+                        overview: 'Batman lies broken at the hands of the villainous mastermind Bane. With Bruce Wayne paralyzed from the waist down and unable to continue as Batman, a new successor must be chosen to defend Gotham City. Jean-Paul Valley, the man also known as Azrael, must take up the mantle of the Batman. But will his more violent methods be enough to stop Bane?'
+                        release_date: '2026-12-15'
+                        created_at: '2026-12-04T17:29:08+00:00'
+                        updated_at: '2026-12-04T17:29:08+00:00'
+                      -
+                        id: 22
+                        external_id: 1003596
+                        title: 'Avengers: Doomsday'
+                        poster_path: /sLYCyO58UvBuBtbHTQjPCCgJ4dG.jpg
+                        genres:
+                          - 878
+                          - 28
+                          - 12
+                        rating: '0.0'
+                        original_language: en
+                        overview: "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered."
+                        release_date: '2026-12-17'
+                        created_at: '2026-12-04T17:29:08+00:00'
+                        updated_at: '2026-12-04T17:29:08+00:00'
+                      -
+                        id: 23
+                        external_id: 1170608
+                        title: 'Dune: Part Three'
+                        poster_path: /d43fvHQsIMa4kpyhKXw0haEJIvI.jpg
+                        genres:
+                          - 878
+                          - 12
+                        rating: '0.0'
+                        original_language: en
+                        overview: 'Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.'
+                        release_date: '2026-12-18'
+                        created_at: '2026-12-04T17:29:08+00:00'
+                        updated_at: '2026-12-04T17:29:08+00:00'
+                      -
+                        id: 26
+                        external_id: 1421903
+                        title: Werwulf
+                        poster_path: /imnkSt4PSQpxIuyiRpJCiLk3SZz.jpg
+                        genres:
+                          - 27
+                          - 14
+                        rating: '0.0'
+                        original_language: en
+                        overview: 'A harrowing tale of devotion, damnation and the devil within.'
+                        release_date: '2026-12-24'
+                        created_at: '2026-12-04T17:29:08+00:00'
+                        updated_at: '2026-12-04T17:29:08+00:00'
+                      -
+                        id: 31
+                        external_id: 1372443
+                        title: 'Mr. Irrelevant'
+                        poster_path: /v9xESDLVKXw9CqzbzA7MNWs1ROT.jpg
+                        genres:
+                          - 18
+                        rating: '0.0'
+                        original_language: en
+                        overview: 'The last player selected in the 1983 NFL draft by the New York Giants, underdog John Tuggle defies expectations on and off the field for head coach Bill Parcells, his newfound love, and his team, proving that remarkable hope and perseverance can transcend even the greatest challenges.'
+                        release_date: '2026-12-25'
+                        created_at: '2026-12-04T17:29:08+00:00'
+                        updated_at: '2026-12-04T17:29:08+00:00'
+                      -
+                        id: 24
+                        external_id: 1260649
+                        title: 'Jumanji: Open World'
+                        poster_path: /ntjF2gemedf3ZcWzARGt6cuZlnJ.jpg
+                        genres:
+                          - 12
+                          - 35
+                          - 14
+                        rating: '0.0'
+                        original_language: en
+                        overview: 'Our heroes have escaped the ever-changing jungles of Jumanji before, but this time, the game comes home—as Jumanji breaks free of its console, unleashing its chaos into our world.'
+                        release_date: '2026-12-25'
+                        created_at: '2026-12-04T17:29:08+00:00'
+                        updated_at: '2026-12-04T17:29:08+00:00'
+                      -
+                        id: 28
+                        external_id: 1492198
+                        title: Artificial
+                        poster_path: /zxsXhi17ItiLakD3mDFgU1C6SFf.jpg
+                        genres:
+                          - 36
+                          - 18
+                          - 35
+                        rating: '0.0'
+                        original_language: en
+                        overview: "In November 2023, amidst the height of a global AI boom, OpenAI co-founder Ilya Sutskever teamed with the company board to make one of the defining decisions that has drastically reshaped the company as we know it, the firing of current CEO Sam Altman. This controversial decision would lead to immense backlash, ultimately resulting in Altman's return five days later."
+                        release_date: '2026-12-25'
+                        created_at: '2026-12-04T17:29:08+00:00'
+                        updated_at: '2026-12-04T17:29:08+00:00'
+                      -
+                        id: 29
+                        external_id: 1600653
+                        title: 'The 12 Dates of Christmas'
+                        poster_path: /w82vKEoYNZ9SxYxvccxO85CnZKE.jpg
+                        genres:
+                          - 35
+                          - 10749
+                        rating: '0.0'
+                        original_language: en
+                        overview: 'Christina Walker, a successful shop owner who has devoted her energy to her career at the expense of her dating life, goes on 12 dates in the 12 weeks leading up to Christmas hoping to find Mr. Right.'
+                        release_date: '2026-12-31'
+                        created_at: '2026-12-04T17:29:08+00:00'
+                        updated_at: '2026-12-04T17:29:08+00:00'
+                      -
+                        id: 41
+                        external_id: 1380163
+                        title: Pendulum
+                        poster_path: /shu3m0eShymGekTJW3X5ffEhlLB.jpg
+                        genres:
+                          - 27
+                          - 9648
+                        rating: '0.0'
+                        original_language: en
+                        overview: "A couple, journeys to a retreat in New Mexico seeking healing. Patrick grows skeptical of the retreat's leader as Abigail falls under her influence. They wonder if the group's practices offer genuine healing or conceal a terrifying truth."
+                        release_date: '2026-12-31'
+                        created_at: '2026-12-04T17:29:08+00:00'
+                        updated_at: '2026-12-04T17:29:08+00:00'
+                      -
+                        id: 25
+                        external_id: 1300926
+                        title: 'The Angry Birds Movie 3'
+                        poster_path: /xyml31x5gu23tOMIFJ43XO4aTD6.jpg
+                        genres:
+                          - 12
+                          - 16
+                          - 35
+                          - 10751
+                        rating: '0.0'
+                        original_language: en
+                        overview: 'Red faces his greatest challenge yet—surviving fatherhood… while saving the world.'
+                        release_date: '2027-01-01'
+                        created_at: '2026-12-04T17:29:08+00:00'
+                        updated_at: '2026-12-04T17:29:08+00:00'
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 40
+                        external_id:
+                          type: integer
+                          example: 1528721
+                        title:
+                          type: string
+                          example: 'Castration Movie ⅗ Year of the Hyaena'
+                        poster_path:
+                          type: string
+                          example: /eK37SoEOj1P2RRSBifoHPueUcuh.jpg
+                        genres:
+                          type: array
+                          example:
+                            - 35
+                            - 18
+                          items:
+                            type: integer
+                        rating:
+                          type: string
+                          example: '0.0'
+                        original_language:
+                          type: string
+                          example: en
+                        overview:
+                          type: string
+                          example: 'Michaela tries to be a good person.'
+                        release_date:
+                          type: string
+                          example: '2026-12-06'
+                        created_at:
+                          type: string
+                          example: '2026-12-04T17:29:08+00:00'
+                        updated_at:
+                          type: string
+                          example: '2026-12-04T17:29:08+00:00'
+                  meta:
+                    type: object
+                    properties:
+                      current_page:
+                        type: integer
+                        example: 1
+                      last_page:
+                        type: integer
+                        example: 1
+                      per_page:
+                        type: integer
+                        example: 20
+                      total:
+                        type: integer
+                        example: 16
+                      from:
+                        type: integer
+                        example: 1
+                      to:
+                        type: integer
+                        example: 16
+                  links:
+                    type: object
+                    properties:
+                      first:
+                        type: string
+                        example: 'http://localhost:8000/api/movies/upcoming?page=1'
+                      last:
+                        type: string
+                        example: 'http://localhost:8000/api/movies/upcoming?page=1'
+                      prev:
+                        type: string
+                        example: null
+                        nullable: true
+                      next:
+                        type: string
+                        example: null
+                        nullable: true
+      tags:
+        - Endpoints
+  /api/movies/search:
+    get:
+      summary: 'GET /movies/search?query=.'
+      operationId: gETmoviessearchquery
+      description: "..\nSearches movies from DB by title or overview."
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Search results'
+                  data: []
+                  meta:
+                    current_page: 1
+                    last_page: 1
+                    per_page: 20
+                    total: 0
+                    from: null
+                    to: null
+                  links:
+                    first: 'http://localhost:8000/api/movies/search?page=1'
+                    last: 'http://localhost:8000/api/movies/search?page=1'
+                    prev: null
+                    next: null
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Search results'
+                  data:
+                    type: array
+                    example: []
+                  meta:
+                    type: object
+                    properties:
+                      current_page:
+                        type: integer
+                        example: 1
+                      last_page:
+                        type: integer
+                        example: 1
+                      per_page:
+                        type: integer
+                        example: 20
+                      total:
+                        type: integer
+                        example: 0
+                      from:
+                        type: string
+                        example: null
+                        nullable: true
+                      to:
+                        type: string
+                        example: null
+                        nullable: true
+                  links:
+                    type: object
+                    properties:
+                      first:
+                        type: string
+                        example: 'http://localhost:8000/api/movies/search?page=1'
+                      last:
+                        type: string
+                        example: 'http://localhost:8000/api/movies/search?page=1'
+                      prev:
+                        type: string
+                        example: null
+                        nullable: true
+                      next:
+                        type: string
+                        example: null
+                        nullable: true
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                query:
+                  type: string
+                  description: 'Must match the regex /^[A-Za-z0-9() ]+$/s. Must be at least 1 character. Must not be greater than 255 characters.'
+                  example: b
+              required:
+                - query
+  '/api/movies/{id}':
+    get:
+      summary: "GET /movies/{id}\nReturns details of a single movie by TMDB external ID."
+      operationId: gETmoviesidReturnsDetailsOfASingleMovieByTMDBExternalID
+      description: 'Returns 404 if not found in DB and API is unreachable.'
+      parameters: []
+      responses:
+        404:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: 'Movie not found.'
+                  errors: null
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Movie not found.'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the movie.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/v1/logout:
+    post:
+      summary: 'Remove an auth token'
+      operationId: removeAnAuthToken
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+  /api/v1/user:
+    get:
+      summary: ''
+      operationId: getApiV1User
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: 'Unauthenticated. Please log in to continue.'
+                  errors: null
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in to continue.'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Endpoints
+  /api/v1/admin/theaters:
+    get:
+      summary: 'Display a listing of the resource.'
+      operationId: displayAListingOfTheResource
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: 'Unauthenticated. Please log in to continue.'
+                  errors: null
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in to continue.'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Endpoints
+  /api/v1/admin/theaters/create:
+    post:
+      summary: 'Store a newly created resource in storage.'
+      operationId: storeANewlyCreatedResourceInStorage
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                code:
+                  type: string
+                  description: 'Must contain only letters and numbers. Must be 5 characters.'
+                  example: bngzm
+                name:
+                  type: string
+                  description: 'Must match the regex /^[A-Za-z0-9() ]+$/s. Must be at least 8 characters. Must not be greater than 255 characters.'
+                  example: i
+                address:
+                  type: string
+                  description: 'Must match the regex /^[A-Za-z0-9() ,\-]+$/s.'
+                  example: l83$/s
+                status:
+                  type: boolean
+                  description: ''
+                  example: false
+              required:
+                - code
+                - name
+                - address
+                - status
+  '/api/v1/admin/theaters/{id}':
+    get:
+      summary: 'Display the specified resource.'
+      operationId: displayTheSpecifiedResource
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: 'Unauthenticated. Please log in to continue.'
+                  errors: null
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in to continue.'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/admin/theaters/{id}/update':
+    patch:
+      summary: 'Update the specified resource in storage.'
+      operationId: updateTheSpecifiedResourceInStorage
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'Must match the regex /^[A-Za-z0-9() ]+$/s. Must be at least 8 characters. Must not be greater than 255 characters.'
+                  example: b
+                address:
+                  type: string
+                  description: 'Must match the regex /^[A-Za-z0-9() ,\-]+$/s.'
+                  example: l83$/s
+                status:
+                  type: boolean
+                  description: ''
+                  example: true
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/admin/theaters/{id}/delete':
+    delete:
+      summary: 'Remove the specified resource from storage.'
+      operationId: removeTheSpecifiedResourceFromStorage
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/admin/theaters/{theater_id}/screens':
+    get:
+      summary: 'Display a listing of the resource.'
+      operationId: displayAListingOfTheResource
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: 'Unauthenticated. Please log in to continue.'
+                  errors: null
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in to continue.'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/admin/theaters/{theater_id}/screens/create':
+    post:
+      summary: 'Store a newly created resource in storage.'
+      operationId: storeANewlyCreatedResourceInStorage
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: b
+                type:
+                  type: string
+                  description: ''
+                  example: imax_3d
+                  enum:
+                    - 2d
+                    - 3d
+                    - imax_2d
+                    - imax_3d
+                    - imax_laser_2d
+                    - imax_laser_3d
+                    - pxl_2d
+                    - pxl_3d
+                    - 4dx_3d
+                    - screenx_2d
+                    - insignia_2d
+                    - luxe_2d
+                capacity:
+                  type: integer
+                  description: 'Must be at least 30. Must not be greater than 1000.'
+                  example: 22
+                status:
+                  type: boolean
+                  description: ''
+                  example: false
+              required:
+                - name
+                - type
+                - capacity
+                - status
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/admin/theaters/{theater_id}/screens/{id}':
+    get:
+      summary: 'Display the specified resource.'
+      operationId: displayTheSpecifiedResource
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: 'Unauthenticated. Please log in to continue.'
+                  errors: null
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in to continue.'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: id
+        description: 'The ID of the screen.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/admin/theaters/{theater_id}/screens/{id}/update':
+    patch:
+      summary: 'Update the specified resource in storage.'
+      operationId: updateTheSpecifiedResourceInStorage
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: b
+                type:
+                  type: string
+                  description: ''
+                  example: 2d
+                  enum:
+                    - 2d
+                    - 3d
+                    - imax_2d
+                    - imax_3d
+                    - imax_laser_2d
+                    - imax_laser_3d
+                    - pxl_2d
+                    - pxl_3d
+                    - 4dx_3d
+                    - screenx_2d
+                    - insignia_2d
+                    - luxe_2d
+                capacity:
+                  type: integer
+                  description: 'Must be at least 30. Must not be greater than 1000.'
+                  example: 22
+                status:
+                  type: boolean
+                  description: ''
+                  example: false
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: id
+        description: 'The ID of the screen.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/admin/theaters/{theater_id}/screens/{id}/delete':
+    delete:
+      summary: 'Remove the specified resource from storage.'
+      operationId: removeTheSpecifiedResourceFromStorage
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: id
+        description: 'The ID of the screen.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/admin/theaters/{theater_id}/screens/{screen_id}/seats':
+    get:
+      summary: 'Display a listing of the resource.'
+      operationId: displayAListingOfTheResource
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: 'Unauthenticated. Please log in to continue.'
+                  errors: null
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in to continue.'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: screen_id
+        description: 'The ID of the screen.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/admin/theaters/{theater_id}/screens/{screen_id}/seats/create':
+    post:
+      summary: 'Store a newly created resource in storage.'
+      operationId: storeANewlyCreatedResourceInStorage
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                seats:
+                  type: object
+                  description: 'Must have at least 1 items.'
+                  example: []
+                  properties: {  }
+              required:
+                - seats
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: screen_id
+        description: 'The ID of the screen.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/admin/theaters/{theater_id}/screens/{screen_id}/seats/{id}':
+    get:
+      summary: 'Display the specified resource.'
+      operationId: displayTheSpecifiedResource
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: 'Unauthenticated. Please log in to continue.'
+                  errors: null
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in to continue.'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: screen_id
+        description: 'The ID of the screen.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: id
+        description: 'The ID of the seat.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/admin/theaters/{theater_id}/screens/{screen_id}/seats/{id}/update':
+    patch:
+      summary: 'Update the specified resource in storage.'
+      operationId: updateTheSpecifiedResourceInStorage
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                type:
+                  type: string
+                  description: ''
+                  example: recliner
+                  enum:
+                    - standard
+                    - premium
+                    - recliner
+                is_active:
+                  type: boolean
+                  description: ''
+                  example: true
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: screen_id
+        description: 'The ID of the screen.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: id
+        description: 'The ID of the seat.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/admin/theaters/{theater_id}/screens/{screen_id}/seats/{id}/delete':
+    delete:
+      summary: 'Remove the specified resource from storage.'
+      operationId: removeTheSpecifiedResourceFromStorage
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: screen_id
+        description: 'The ID of the screen.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: id
+        description: 'The ID of the seat.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/admin/theaters/{theater_id}/owners':
+    get:
+      summary: 'Display a listing of the resource.'
+      operationId: displayAListingOfTheResource
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: 'Unauthenticated. Please log in to continue.'
+                  errors: null
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in to continue.'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/admin/theaters/{theater_id}/owners/assign':
+    post:
+      summary: 'Store a newly created resource in storage.'
+      operationId: storeANewlyCreatedResourceInStorage
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/admin/theaters/{theater_id}/owners/{user_id}/revoke':
+    delete:
+      summary: 'Remove the specified resource from storage.'
+      operationId: removeTheSpecifiedResourceFromStorage
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: user_id
+        description: 'The ID of the user.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/admin/theaters/{theater_id}/movie-shows':
+    get:
+      summary: 'Display a listing of the resource.'
+      operationId: displayAListingOfTheResource
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: 'Unauthenticated. Please log in to continue.'
+                  errors: null
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in to continue.'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/admin/theaters/{theater_id}/movie-shows/create':
+    post:
+      summary: 'Store a newly created resource in storage.'
+      operationId: storeANewlyCreatedResourceInStorage
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                movie_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                screen_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                duration:
+                  type: number
+                  description: ''
+                  example: 4326.41688
+                price:
+                  type: number
+                  description: ''
+                  example: 4326.41688
+                scheduled_at:
+                  type: string
+                  description: 'Must be a valid date. Must be a date after or equal to <code>now</code>.'
+                  example: '2052-12-28'
+              required:
+                - movie_id
+                - screen_id
+                - duration
+                - price
+                - scheduled_at
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/admin/theaters/{theater}/movie-shows/{id}':
+    get:
+      summary: 'Display the specified resource.'
+      operationId: displayTheSpecifiedResource
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: 'Unauthenticated. Please log in to continue.'
+                  errors: null
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in to continue.'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: theater
+        description: 'The theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: id
+        description: 'The ID of the movie show.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/admin/theaters/{theater}/movie-shows/{id}/update':
+    patch:
+      summary: 'Update the specified resource in storage.'
+      operationId: updateTheSpecifiedResourceInStorage
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                movie_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                theater_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                screen_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                duration:
+                  type: integer
+                  description: ''
+                  example: 16
+              required:
+                - movie_id
+                - theater_id
+                - screen_id
+    parameters:
+      -
+        in: path
+        name: theater
+        description: 'The theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: id
+        description: 'The ID of the movie show.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/admin/theaters/{theater}/movie-shows/{id}/delete':
+    delete:
+      summary: 'Remove the specified resource from storage.'
+      operationId: removeTheSpecifiedResourceFromStorage
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: theater
+        description: 'The theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: id
+        description: 'The ID of the movie show.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/v1/owner:
+    get:
+      summary: ''
+      operationId: getApiV1Owner
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: 'Unauthenticated. Please log in to continue.'
+                  errors: null
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in to continue.'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Endpoints
+  /api/v1/owner/theaters:
+    get:
+      summary: 'Display a listing of the resource.'
+      operationId: displayAListingOfTheResource
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: 'Unauthenticated. Please log in to continue.'
+                  errors: null
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in to continue.'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Endpoints
+  '/api/v1/owner/theaters/{id}':
+    get:
+      summary: 'Display the specified resource.'
+      operationId: displayTheSpecifiedResource
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: 'Unauthenticated. Please log in to continue.'
+                  errors: null
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in to continue.'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/owner/theaters/{id}/update':
+    patch:
+      summary: 'Update the specified resource in storage.'
+      operationId: updateTheSpecifiedResourceInStorage
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'Must match the regex /^[A-Za-z0-9() ]+$/s. Must be at least 8 characters. Must not be greater than 255 characters.'
+                  example: b
+                address:
+                  type: string
+                  description: 'Must match the regex /^[A-Za-z0-9() ,\-]+$/s.'
+                  example: l83$/s
+                status:
+                  type: boolean
+                  description: ''
+                  example: true
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/owner/theaters/{theater_id}/screens':
+    get:
+      summary: 'Display a listing of the resource.'
+      operationId: displayAListingOfTheResource
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: 'Unauthenticated. Please log in to continue.'
+                  errors: null
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in to continue.'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/owner/theaters/{theater_id}/screens/create':
+    post:
+      summary: 'Store a newly created resource in storage.'
+      operationId: storeANewlyCreatedResourceInStorage
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: b
+                type:
+                  type: string
+                  description: ''
+                  example: imax_2d
+                  enum:
+                    - 2d
+                    - 3d
+                    - imax_2d
+                    - imax_3d
+                    - imax_laser_2d
+                    - imax_laser_3d
+                    - pxl_2d
+                    - pxl_3d
+                    - 4dx_3d
+                    - screenx_2d
+                    - insignia_2d
+                    - luxe_2d
+                capacity:
+                  type: integer
+                  description: 'Must be at least 30. Must not be greater than 1000.'
+                  example: 22
+                status:
+                  type: boolean
+                  description: ''
+                  example: true
+              required:
+                - name
+                - type
+                - capacity
+                - status
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/owner/theaters/{theater_id}/screens/{id}':
+    get:
+      summary: 'Display the specified resource.'
+      operationId: displayTheSpecifiedResource
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: 'Unauthenticated. Please log in to continue.'
+                  errors: null
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in to continue.'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: id
+        description: 'The ID of the screen.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/owner/theaters/{theater_id}/screens/{id}/update':
+    patch:
+      summary: 'Update the specified resource in storage.'
+      operationId: updateTheSpecifiedResourceInStorage
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: b
+                type:
+                  type: string
+                  description: ''
+                  example: pxl_3d
+                  enum:
+                    - 2d
+                    - 3d
+                    - imax_2d
+                    - imax_3d
+                    - imax_laser_2d
+                    - imax_laser_3d
+                    - pxl_2d
+                    - pxl_3d
+                    - 4dx_3d
+                    - screenx_2d
+                    - insignia_2d
+                    - luxe_2d
+                capacity:
+                  type: integer
+                  description: 'Must be at least 30. Must not be greater than 1000.'
+                  example: 22
+                status:
+                  type: boolean
+                  description: ''
+                  example: false
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: id
+        description: 'The ID of the screen.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/owner/theaters/{theater_id}/screens/{id}/delete':
+    delete:
+      summary: 'Remove the specified resource from storage.'
+      operationId: removeTheSpecifiedResourceFromStorage
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: id
+        description: 'The ID of the screen.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/owner/theaters/{theater_id}/screens/{screen_id}/seats':
+    get:
+      summary: 'Display a listing of the resource.'
+      operationId: displayAListingOfTheResource
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: 'Unauthenticated. Please log in to continue.'
+                  errors: null
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in to continue.'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: screen_id
+        description: 'The ID of the screen.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/owner/theaters/{theater_id}/screens/{screen_id}/seats/create':
+    post:
+      summary: 'Store a newly created resource in storage.'
+      operationId: storeANewlyCreatedResourceInStorage
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                seats:
+                  type: object
+                  description: 'Must have at least 1 items.'
+                  example: []
+                  properties: {  }
+              required:
+                - seats
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: screen_id
+        description: 'The ID of the screen.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/owner/theaters/{theater_id}/screens/{screen_id}/seats/{id}':
+    get:
+      summary: 'Display the specified resource.'
+      operationId: displayTheSpecifiedResource
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: 'Unauthenticated. Please log in to continue.'
+                  errors: null
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in to continue.'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: screen_id
+        description: 'The ID of the screen.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: id
+        description: 'The ID of the seat.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/owner/theaters/{theater_id}/screens/{screen_id}/seats/{id}/update':
+    patch:
+      summary: 'Update the specified resource in storage.'
+      operationId: updateTheSpecifiedResourceInStorage
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                type:
+                  type: string
+                  description: ''
+                  example: premium
+                  enum:
+                    - standard
+                    - premium
+                    - recliner
+                is_active:
+                  type: boolean
+                  description: ''
+                  example: false
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: screen_id
+        description: 'The ID of the screen.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: id
+        description: 'The ID of the seat.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/owner/theaters/{theater_id}/screens/{screen_id}/seats/{id}/delete':
+    delete:
+      summary: 'Remove the specified resource from storage.'
+      operationId: removeTheSpecifiedResourceFromStorage
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: screen_id
+        description: 'The ID of the screen.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: id
+        description: 'The ID of the seat.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/owner/theaters/{theater_id}/screens/{screen_id}/movie-shows':
+    get:
+      summary: 'Display a listing of the resource.'
+      operationId: displayAListingOfTheResource
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: 'Unauthenticated. Please log in to continue.'
+                  errors: null
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in to continue.'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: screen_id
+        description: 'The ID of the screen.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/owner/theaters/{theater_id}/screens/{screen_id}/movie-shows/create':
+    post:
+      summary: 'Store a newly created resource in storage.'
+      operationId: storeANewlyCreatedResourceInStorage
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                movie_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                screen_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                duration:
+                  type: number
+                  description: ''
+                  example: 4326.41688
+                price:
+                  type: number
+                  description: ''
+                  example: 4326.41688
+                scheduled_at:
+                  type: string
+                  description: 'Must be a valid date. Must be a date after or equal to <code>now</code>.'
+                  example: '2052-12-28'
+              required:
+                - movie_id
+                - screen_id
+                - duration
+                - price
+                - scheduled_at
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: screen_id
+        description: 'The ID of the screen.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/owner/theaters/{theater_id}/screens/{screen_id}/movie-shows/{movie_show_id}':
+    get:
+      summary: 'Display the specified resource.'
+      operationId: displayTheSpecifiedResource
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: 'Unauthenticated. Please log in to continue.'
+                  errors: null
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in to continue.'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: screen_id
+        description: 'The ID of the screen.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: movie_show_id
+        description: 'The ID of the movie show.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/owner/theaters/{theater_id}/screens/{screen_id}/movie-shows/{movie_show_id}/update':
+    patch:
+      summary: 'Update the specified resource in storage.'
+      operationId: updateTheSpecifiedResourceInStorage
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                movie_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                theater_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                screen_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                duration:
+                  type: integer
+                  description: ''
+                  example: 16
+              required:
+                - movie_id
+                - theater_id
+                - screen_id
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: screen_id
+        description: 'The ID of the screen.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: movie_show_id
+        description: 'The ID of the movie show.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/owner/theaters/{theater_id}/screens/{screen_id}/movie-shows/{movie_show_id}/delete':
+    delete:
+      summary: 'Remove the specified resource from storage.'
+      operationId: removeTheSpecifiedResourceFromStorage
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: screen_id
+        description: 'The ID of the screen.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: movie_show_id
+        description: 'The ID of the movie show.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/v1/payments/initiate:
+    post:
+      summary: ''
+      operationId: postApiV1PaymentsInitiate
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                booking_code:
+                  type: string
+                  description: 'Must match an existing stored value.'
+                  example: architecto
+              required:
+                - booking_code
+  /api/v1/payments/verify:
+    post:
+      summary: ''
+      operationId: postApiV1PaymentsVerify
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                razorpay_order_id:
+                  type: string
+                  description: ''
+                  example: architecto
+                razorpay_payment_id:
+                  type: string
+                  description: ''
+                  example: architecto
+                razorpay_signature:
+                  type: string
+                  description: ''
+                  example: architecto
+              required:
+                - razorpay_order_id
+                - razorpay_payment_id
+                - razorpay_signature
+  /api/v1/theater:
+    get:
+      summary: 'Display a listing of the resource.'
+      operationId: displayAListingOfTheResource
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: 'Unauthenticated. Please log in to continue.'
+                  errors: null
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in to continue.'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Endpoints
+  '/api/v1/theater/{theater_id}':
+    get:
+      summary: 'Display the specified resource.'
+      operationId: displayTheSpecifiedResource
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: 'Unauthenticated. Please log in to continue.'
+                  errors: null
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in to continue.'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: theater_id
+        description: 'The ID of the theater.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/v1/shows:
+    get:
+      summary: 'Display a listing of the resource.'
+      operationId: displayAListingOfTheResource
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: 'Unauthenticated. Please log in to continue.'
+                  errors: null
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in to continue.'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Endpoints
+  '/api/v1/shows/{movie_show_id}':
+    get:
+      summary: 'Display the specified resource.'
+      operationId: displayTheSpecifiedResource
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: 'Unauthenticated. Please log in to continue.'
+                  errors: null
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in to continue.'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: movie_show_id
+        description: 'The ID of the movie show.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  '/api/v1/shows/{movie_show_id}/seats':
+    get:
+      summary: ''
+      operationId: getApiV1ShowsMovie_show_idSeats
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: 'Unauthenticated. Please log in to continue.'
+                  errors: null
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in to continue.'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: movie_show_id
+        description: 'The ID of the movie show.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/v1/bookings:
+    get:
+      summary: 'Display a listing of the resource.'
+      operationId: displayAListingOfTheResource
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: 'Unauthenticated. Please log in to continue.'
+                  errors: null
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in to continue.'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Endpoints
+  /api/v1/bookings/confirm:
+    post:
+      summary: 'Store a newly created resource in storage.'
+      operationId: storeANewlyCreatedResourceInStorage
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                show_id:
+                  type: integer
+                  description: 'Must match an existing stored value.'
+                  example: 16
+                seats:
+                  type: array
+                  description: 'Must have at least 1 items.'
+                  example:
+                    - []
+                  items:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        description: 'Must match an existing stored value.'
+                        example: 16
+                    required:
+                      - id
+              required:
+                - show_id
+                - seats
+  '/api/v1/bookings/{booking_id}':
+    get:
+      summary: 'Display the specified resource.'
+      operationId: displayTheSpecifiedResource
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: false
+                  message: 'Unauthenticated. Please log in to continue.'
+                  errors: null
+                properties:
+                  status:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Unauthenticated. Please log in to continue.'
+                  errors:
+                    type: string
+                    example: null
+                    nullable: true
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: booking_id
+        description: 'The ID of the booking.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+  '/api/v1/bookings/{booking_id}/cancel':
+    delete:
+      summary: 'Cancel the specified booking.'
+      operationId: cancelTheSpecifiedBooking
+      description: ''
+      parameters: []
+      responses: {  }
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: booking_id
+        description: 'The ID of the booking.'
+        example: 16
+        required: true
+        schema:
+          type: integer

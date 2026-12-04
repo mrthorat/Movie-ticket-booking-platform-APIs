@@ -1,0 +1,2803 @@
+{
+    "variable": [
+        {
+            "id": "baseUrl",
+            "key": "baseUrl",
+            "type": "string",
+            "name": "string",
+            "value": "http:\/\/localhost:8000"
+        }
+    ],
+    "info": {
+        "name": "Movie Ticket Booking Platform APIs",
+        "_postman_id": "49c24277-8ba0-41c0-87db-3336bcd83a3f",
+        "description": "REST API for Movie Ticket Booking Platform. This API allows users to browse movies, view showtimes, book tickets, and manage their bookings.",
+        "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
+    },
+    "item": [
+        {
+            "name": "Endpoints",
+            "description": "",
+            "item": [
+                {
+                    "name": "Handle the incoming request.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/register",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/register"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"b\",\"email\":\"zbailey@example.net\",\"password\":\"-0pBNvYgxw\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create and store an auth token.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/login",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/login"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"email\":\"gbailey@example.net\",\"password\":\"|]|{+-\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Handle the incoming request.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/webhooks\/razorpay",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/webhooks\/razorpay"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "GET \/movies\/latest\/{page?}\nReturns latest released movies from DB.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/movies\/latest",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/movies\/latest"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 200,
+                            "body": "{\"success\":true,\"message\":\"Latest movies\",\"data\":[{\"id\":1,\"external_id\":900000001,\"title\":\"Demo Movie\",\"poster_path\":null,\"genres\":[\"Drama\"],\"rating\":\"7.5\",\"original_language\":\"en\",\"overview\":\"A demo movie for local development.\",\"release_date\":\"2026-10-17\",\"created_at\":\"2026-10-24T23:54:07+00:00\",\"updated_at\":\"2026-10-24T23:54:07+00:00\"}],\"meta\":{\"current_page\":1,\"last_page\":1,\"per_page\":20,\"total\":1,\"from\":1,\"to\":1},\"links\":{\"first\":\"http:\\\/\\\/localhost:8000\\\/api\\\/movies\\\/latest?page=1\",\"last\":\"http:\\\/\\\/localhost:8000\\\/api\\\/movies\\\/latest?page=1\",\"prev\":null,\"next\":null}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "GET \/movies\/upcoming\/{page?}\nReturns upcoming movies \u2014 DB first, API fallback.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/movies\/upcoming",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/movies\/upcoming"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 200,
+                            "body": "{\"success\":true,\"message\":\"Upcoming movies\",\"data\":[{\"id\":40,\"external_id\":1528721,\"title\":\"Castration Movie \\u2157 Year of the Hyaena\",\"poster_path\":\"\\\/eK37SoEOj1P2RRSBifoHPueUcuh.jpg\",\"genres\":[35,18],\"rating\":\"0.0\",\"original_language\":\"en\",\"overview\":\"Michaela tries to be a good person.\",\"release_date\":\"2026-12-06\",\"created_at\":\"2026-12-04T17:29:08+00:00\",\"updated_at\":\"2026-12-04T17:29:08+00:00\"},{\"id\":30,\"external_id\":1391239,\"title\":\"The Debut\",\"poster_path\":\"\\\/qk8qWJxM9hZSbSjSoEz0LAzcoPb.jpg\",\"genres\":[10402,35,18],\"rating\":\"0.0\",\"original_language\":\"en\",\"overview\":\"When Mona Friedman is cast in a bit part at a small community theater, she transforms from a shy, unassuming housewife into a zealous method actor willing to do anything to protect the artistic integrity of her marginal role\\u2014even if it means waging war against the show\\u2019s domineering director.\",\"release_date\":\"2026-12-10\",\"created_at\":\"2026-12-04T17:29:08+00:00\",\"updated_at\":\"2026-12-04T17:29:08+00:00\"},{\"id\":33,\"external_id\":1532610,\"title\":\"Ink\",\"poster_path\":\"\\\/aZECpoGsveEXtxogaz0GMiyVB6n.jpg\",\"genres\":[18,36],\"rating\":\"0.0\",\"original_language\":\"en\",\"overview\":\"After buying a struggling British tabloid in 1969, mogul Rupert Murdoch and editor Larry Lamb band together a group of misfits and visionaries to reshape the image of the news industry as we know it.\",\"release_date\":\"2026-12-10\",\"created_at\":\"2026-12-04T17:29:08+00:00\",\"updated_at\":\"2026-12-04T17:29:08+00:00\"},{\"id\":34,\"external_id\":1515392,\"title\":\"Bad Day\",\"poster_path\":\"\\\/sWtEGYtjxdWnStGDObst0QQK7Ij.jpg\",\"genres\":[35,28],\"rating\":\"0.0\",\"original_language\":\"en\",\"overview\":\"On one of the worst and wildest days of her life, single mom Joy fights to keep one little promise to her daughter.\",\"release_date\":\"2026-12-11\",\"created_at\":\"2026-12-04T17:29:08+00:00\",\"updated_at\":\"2026-12-04T17:29:08+00:00\"},{\"id\":35,\"external_id\":1370191,\"title\":\"Tender Loving Care\",\"poster_path\":\"\\\/ritUkpIiQU1IofeQdG4RFMrSu9J.jpg\",\"genres\":[18,35],\"rating\":\"0.0\",\"original_language\":\"en\",\"overview\":\"Amy, a government child protection worker, moves back with her upbeat best friend Rosie, a social services officer facing daily anger and resentment. Amy's aging parents worry about her happiness while dealing with their own crisis.\",\"release_date\":\"2026-12-11\",\"created_at\":\"2026-12-04T17:29:08+00:00\",\"updated_at\":\"2026-12-04T17:29:08+00:00\"},{\"id\":39,\"external_id\":1473784,\"title\":\"Bunker\",\"poster_path\":\"\\\/fF2R0jc9h73cgd59KRWzWQnBN8J.jpg\",\"genres\":[18,53],\"rating\":\"0.0\",\"original_language\":\"en\",\"overview\":\"When an architect accepts a morally ambiguous project \\u2014 building a survivalist bunker for a tech billionaire \\u2014 his wife of 17 years begins to question their relationship.\",\"release_date\":\"2026-12-11\",\"created_at\":\"2026-12-04T17:29:08+00:00\",\"updated_at\":\"2026-12-04T17:29:08+00:00\"},{\"id\":38,\"external_id\":1389765,\"title\":\"Batman: Knightfall Part 2: Knightquest\",\"poster_path\":\"\\\/9jGwTCEYaOg3xxnKFaL5ukVexLp.jpg\",\"genres\":[16,28,12],\"rating\":\"0.0\",\"original_language\":\"en\",\"overview\":\"Batman lies broken at the hands of the villainous mastermind Bane. With Bruce Wayne paralyzed from the waist down and unable to continue as Batman, a new successor must be chosen to defend Gotham City. Jean-Paul Valley, the man also known as Azrael, must take up the mantle of the Batman. But will his more violent methods be enough to stop Bane?\",\"release_date\":\"2026-12-15\",\"created_at\":\"2026-12-04T17:29:08+00:00\",\"updated_at\":\"2026-12-04T17:29:08+00:00\"},{\"id\":22,\"external_id\":1003596,\"title\":\"Avengers: Doomsday\",\"poster_path\":\"\\\/sLYCyO58UvBuBtbHTQjPCCgJ4dG.jpg\",\"genres\":[878,28,12],\"rating\":\"0.0\",\"original_language\":\"en\",\"overview\":\"Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.\",\"release_date\":\"2026-12-17\",\"created_at\":\"2026-12-04T17:29:08+00:00\",\"updated_at\":\"2026-12-04T17:29:08+00:00\"},{\"id\":23,\"external_id\":1170608,\"title\":\"Dune: Part Three\",\"poster_path\":\"\\\/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg\",\"genres\":[878,12],\"rating\":\"0.0\",\"original_language\":\"en\",\"overview\":\"Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.\",\"release_date\":\"2026-12-18\",\"created_at\":\"2026-12-04T17:29:08+00:00\",\"updated_at\":\"2026-12-04T17:29:08+00:00\"},{\"id\":26,\"external_id\":1421903,\"title\":\"Werwulf\",\"poster_path\":\"\\\/imnkSt4PSQpxIuyiRpJCiLk3SZz.jpg\",\"genres\":[27,14],\"rating\":\"0.0\",\"original_language\":\"en\",\"overview\":\"A harrowing tale of devotion, damnation and the devil within.\",\"release_date\":\"2026-12-24\",\"created_at\":\"2026-12-04T17:29:08+00:00\",\"updated_at\":\"2026-12-04T17:29:08+00:00\"},{\"id\":31,\"external_id\":1372443,\"title\":\"Mr. Irrelevant\",\"poster_path\":\"\\\/v9xESDLVKXw9CqzbzA7MNWs1ROT.jpg\",\"genres\":[18],\"rating\":\"0.0\",\"original_language\":\"en\",\"overview\":\"The last player selected in the 1983 NFL draft by the New York Giants, underdog John Tuggle defies expectations on and off the field for head coach Bill Parcells, his newfound love, and his team, proving that remarkable hope and perseverance can transcend even the greatest challenges.\",\"release_date\":\"2026-12-25\",\"created_at\":\"2026-12-04T17:29:08+00:00\",\"updated_at\":\"2026-12-04T17:29:08+00:00\"},{\"id\":24,\"external_id\":1260649,\"title\":\"Jumanji: Open World\",\"poster_path\":\"\\\/ntjF2gemedf3ZcWzARGt6cuZlnJ.jpg\",\"genres\":[12,35,14],\"rating\":\"0.0\",\"original_language\":\"en\",\"overview\":\"Our heroes have escaped the ever-changing jungles of Jumanji before, but this time, the game comes home\\u2014as Jumanji breaks free of its console, unleashing its chaos into our world.\",\"release_date\":\"2026-12-25\",\"created_at\":\"2026-12-04T17:29:08+00:00\",\"updated_at\":\"2026-12-04T17:29:08+00:00\"},{\"id\":28,\"external_id\":1492198,\"title\":\"Artificial\",\"poster_path\":\"\\\/zxsXhi17ItiLakD3mDFgU1C6SFf.jpg\",\"genres\":[36,18,35],\"rating\":\"0.0\",\"original_language\":\"en\",\"overview\":\"In November 2023, amidst the height of a global AI boom, OpenAI co-founder Ilya Sutskever teamed with the company board to make one of the defining decisions that has drastically reshaped the company as we know it, the firing of current CEO Sam Altman. This controversial decision would lead to immense backlash, ultimately resulting in Altman's return five days later.\",\"release_date\":\"2026-12-25\",\"created_at\":\"2026-12-04T17:29:08+00:00\",\"updated_at\":\"2026-12-04T17:29:08+00:00\"},{\"id\":29,\"external_id\":1600653,\"title\":\"The 12 Dates of Christmas\",\"poster_path\":\"\\\/w82vKEoYNZ9SxYxvccxO85CnZKE.jpg\",\"genres\":[35,10749],\"rating\":\"0.0\",\"original_language\":\"en\",\"overview\":\"Christina Walker, a successful shop owner who has devoted her energy to her career at the expense of her dating life, goes on 12 dates in the 12 weeks leading up to Christmas hoping to find Mr. Right.\",\"release_date\":\"2026-12-31\",\"created_at\":\"2026-12-04T17:29:08+00:00\",\"updated_at\":\"2026-12-04T17:29:08+00:00\"},{\"id\":41,\"external_id\":1380163,\"title\":\"Pendulum\",\"poster_path\":\"\\\/shu3m0eShymGekTJW3X5ffEhlLB.jpg\",\"genres\":[27,9648],\"rating\":\"0.0\",\"original_language\":\"en\",\"overview\":\"A couple, journeys to a retreat in New Mexico seeking healing. Patrick grows skeptical of the retreat's leader as Abigail falls under her influence. They wonder if the group's practices offer genuine healing or conceal a terrifying truth.\",\"release_date\":\"2026-12-31\",\"created_at\":\"2026-12-04T17:29:08+00:00\",\"updated_at\":\"2026-12-04T17:29:08+00:00\"},{\"id\":25,\"external_id\":1300926,\"title\":\"The Angry Birds Movie 3\",\"poster_path\":\"\\\/xyml31x5gu23tOMIFJ43XO4aTD6.jpg\",\"genres\":[12,16,35,10751],\"rating\":\"0.0\",\"original_language\":\"en\",\"overview\":\"Red faces his greatest challenge yet\\u2014surviving fatherhood\\u2026 while saving the world.\",\"release_date\":\"2027-01-01\",\"created_at\":\"2026-12-04T17:29:08+00:00\",\"updated_at\":\"2026-12-04T17:29:08+00:00\"}],\"meta\":{\"current_page\":1,\"last_page\":1,\"per_page\":20,\"total\":16,\"from\":1,\"to\":16},\"links\":{\"first\":\"http:\\\/\\\/localhost:8000\\\/api\\\/movies\\\/upcoming?page=1\",\"last\":\"http:\\\/\\\/localhost:8000\\\/api\\\/movies\\\/upcoming?page=1\",\"prev\":null,\"next\":null}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "GET \/movies\/search?query=.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/movies\/search",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/movies\/search"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"query\":\"b\"}"
+                        },
+                        "description": "..\nSearches movies from DB by title or overview."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 200,
+                            "body": "{\"success\":true,\"message\":\"Search results\",\"data\":[],\"meta\":{\"current_page\":1,\"last_page\":1,\"per_page\":20,\"total\":0,\"from\":null,\"to\":null},\"links\":{\"first\":\"http:\\\/\\\/localhost:8000\\\/api\\\/movies\\\/search?page=1\",\"last\":\"http:\\\/\\\/localhost:8000\\\/api\\\/movies\\\/search?page=1\",\"prev\":null,\"next\":null}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "GET \/movies\/{id}\nReturns details of a single movie by TMDB external ID.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/movies\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/movies\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the movie."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Returns 404 if not found in DB and API is unreachable."
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 404,
+                            "body": "{\"status\":false,\"message\":\"Movie not found.\",\"errors\":null}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Remove an auth token",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/logout",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/logout"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "GET api\/v1\/user",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/user",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/user"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated. Please log in to continue.\",\"errors\":null}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Display a listing of the resource.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/theaters",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/theaters"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated. Please log in to continue.\",\"errors\":null}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Store a newly created resource in storage.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/theaters\/create",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/theaters\/create"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"code\":\"bngzm\",\"name\":\"i\",\"address\":\"l83$\\\/s\",\"status\":false}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Display the specified resource.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/theaters\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/theaters\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated. Please log in to continue.\",\"errors\":null}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Update the specified resource in storage.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/theaters\/:id\/update",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/theaters\/:id\/update",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                }
+                            ]
+                        },
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"b\",\"address\":\"l83$\\\/s\",\"status\":true}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Remove the specified resource from storage.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/theaters\/:id\/delete",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/theaters\/:id\/delete",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Display a listing of the resource.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/theaters\/:theater_id\/screens",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/theaters\/:theater_id\/screens",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated. Please log in to continue.\",\"errors\":null}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Store a newly created resource in storage.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/theaters\/:theater_id\/screens\/create",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/theaters\/:theater_id\/screens\/create",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"b\",\"type\":\"imax_3d\",\"capacity\":22,\"status\":false}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Display the specified resource.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/theaters\/:theater_id\/screens\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/theaters\/:theater_id\/screens\/:id",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                },
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the screen."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated. Please log in to continue.\",\"errors\":null}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Update the specified resource in storage.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/theaters\/:theater_id\/screens\/:id\/update",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/theaters\/:theater_id\/screens\/:id\/update",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                },
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the screen."
+                                }
+                            ]
+                        },
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"b\",\"type\":\"2d\",\"capacity\":22,\"status\":false}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Remove the specified resource from storage.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/theaters\/:theater_id\/screens\/:id\/delete",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/theaters\/:theater_id\/screens\/:id\/delete",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                },
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the screen."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Display a listing of the resource.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/theaters\/:theater_id\/screens\/:screen_id\/seats",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/theaters\/:theater_id\/screens\/:screen_id\/seats",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                },
+                                {
+                                    "id": "screen_id",
+                                    "key": "screen_id",
+                                    "value": 1,
+                                    "description": "The ID of the screen."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated. Please log in to continue.\",\"errors\":null}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Store a newly created resource in storage.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/theaters\/:theater_id\/screens\/:screen_id\/seats\/create",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/theaters\/:theater_id\/screens\/:screen_id\/seats\/create",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                },
+                                {
+                                    "id": "screen_id",
+                                    "key": "screen_id",
+                                    "value": 1,
+                                    "description": "The ID of the screen."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"seats\":[]}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Display the specified resource.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/theaters\/:theater_id\/screens\/:screen_id\/seats\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/theaters\/:theater_id\/screens\/:screen_id\/seats\/:id",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                },
+                                {
+                                    "id": "screen_id",
+                                    "key": "screen_id",
+                                    "value": 1,
+                                    "description": "The ID of the screen."
+                                },
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the seat."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated. Please log in to continue.\",\"errors\":null}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Update the specified resource in storage.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/theaters\/:theater_id\/screens\/:screen_id\/seats\/:id\/update",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/theaters\/:theater_id\/screens\/:screen_id\/seats\/:id\/update",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                },
+                                {
+                                    "id": "screen_id",
+                                    "key": "screen_id",
+                                    "value": 1,
+                                    "description": "The ID of the screen."
+                                },
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the seat."
+                                }
+                            ]
+                        },
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"type\":\"recliner\",\"is_active\":true}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Remove the specified resource from storage.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/theaters\/:theater_id\/screens\/:screen_id\/seats\/:id\/delete",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/theaters\/:theater_id\/screens\/:screen_id\/seats\/:id\/delete",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                },
+                                {
+                                    "id": "screen_id",
+                                    "key": "screen_id",
+                                    "value": 1,
+                                    "description": "The ID of the screen."
+                                },
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the seat."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Display a listing of the resource.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/theaters\/:theater_id\/owners",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/theaters\/:theater_id\/owners",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated. Please log in to continue.\",\"errors\":null}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Store a newly created resource in storage.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/theaters\/:theater_id\/owners\/assign",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/theaters\/:theater_id\/owners\/assign",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Remove the specified resource from storage.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/theaters\/:theater_id\/owners\/:user_id\/revoke",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/theaters\/:theater_id\/owners\/:user_id\/revoke",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                },
+                                {
+                                    "id": "user_id",
+                                    "key": "user_id",
+                                    "value": 1,
+                                    "description": "The ID of the user."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Display a listing of the resource.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/theaters\/:theater_id\/movie-shows",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/theaters\/:theater_id\/movie-shows",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated. Please log in to continue.\",\"errors\":null}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Store a newly created resource in storage.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/theaters\/:theater_id\/movie-shows\/create",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/theaters\/:theater_id\/movie-shows\/create",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"movie_id\":16,\"screen_id\":16,\"duration\":4326.41688,\"price\":4326.41688,\"scheduled_at\":\"2052-12-28\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Display the specified resource.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/theaters\/:theater\/movie-shows\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/theaters\/:theater\/movie-shows\/:id",
+                            "variable": [
+                                {
+                                    "id": "theater",
+                                    "key": "theater",
+                                    "value": 1,
+                                    "description": "The theater."
+                                },
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the movie show."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated. Please log in to continue.\",\"errors\":null}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Update the specified resource in storage.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/theaters\/:theater\/movie-shows\/:id\/update",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/theaters\/:theater\/movie-shows\/:id\/update",
+                            "variable": [
+                                {
+                                    "id": "theater",
+                                    "key": "theater",
+                                    "value": 1,
+                                    "description": "The theater."
+                                },
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the movie show."
+                                }
+                            ]
+                        },
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"movie_id\":16,\"theater_id\":16,\"screen_id\":16,\"duration\":16}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Remove the specified resource from storage.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/theaters\/:theater\/movie-shows\/:id\/delete",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/theaters\/:theater\/movie-shows\/:id\/delete",
+                            "variable": [
+                                {
+                                    "id": "theater",
+                                    "key": "theater",
+                                    "value": 1,
+                                    "description": "The theater."
+                                },
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the movie show."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "GET api\/v1\/owner",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/owner",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/owner"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated. Please log in to continue.\",\"errors\":null}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Display a listing of the resource.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/owner\/theaters",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/owner\/theaters"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated. Please log in to continue.\",\"errors\":null}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Display the specified resource.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/owner\/theaters\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/owner\/theaters\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated. Please log in to continue.\",\"errors\":null}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Update the specified resource in storage.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/owner\/theaters\/:id\/update",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/owner\/theaters\/:id\/update",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                }
+                            ]
+                        },
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"b\",\"address\":\"l83$\\\/s\",\"status\":true}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Display a listing of the resource.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/owner\/theaters\/:theater_id\/screens",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/owner\/theaters\/:theater_id\/screens",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated. Please log in to continue.\",\"errors\":null}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Store a newly created resource in storage.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/owner\/theaters\/:theater_id\/screens\/create",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/owner\/theaters\/:theater_id\/screens\/create",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"b\",\"type\":\"imax_2d\",\"capacity\":22,\"status\":true}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Display the specified resource.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/owner\/theaters\/:theater_id\/screens\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/owner\/theaters\/:theater_id\/screens\/:id",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                },
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the screen."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated. Please log in to continue.\",\"errors\":null}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Update the specified resource in storage.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/owner\/theaters\/:theater_id\/screens\/:id\/update",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/owner\/theaters\/:theater_id\/screens\/:id\/update",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                },
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the screen."
+                                }
+                            ]
+                        },
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"b\",\"type\":\"pxl_3d\",\"capacity\":22,\"status\":false}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Remove the specified resource from storage.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/owner\/theaters\/:theater_id\/screens\/:id\/delete",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/owner\/theaters\/:theater_id\/screens\/:id\/delete",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                },
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the screen."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Display a listing of the resource.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/owner\/theaters\/:theater_id\/screens\/:screen_id\/seats",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/owner\/theaters\/:theater_id\/screens\/:screen_id\/seats",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                },
+                                {
+                                    "id": "screen_id",
+                                    "key": "screen_id",
+                                    "value": 1,
+                                    "description": "The ID of the screen."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated. Please log in to continue.\",\"errors\":null}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Store a newly created resource in storage.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/owner\/theaters\/:theater_id\/screens\/:screen_id\/seats\/create",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/owner\/theaters\/:theater_id\/screens\/:screen_id\/seats\/create",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                },
+                                {
+                                    "id": "screen_id",
+                                    "key": "screen_id",
+                                    "value": 1,
+                                    "description": "The ID of the screen."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"seats\":[]}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Display the specified resource.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/owner\/theaters\/:theater_id\/screens\/:screen_id\/seats\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/owner\/theaters\/:theater_id\/screens\/:screen_id\/seats\/:id",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                },
+                                {
+                                    "id": "screen_id",
+                                    "key": "screen_id",
+                                    "value": 1,
+                                    "description": "The ID of the screen."
+                                },
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the seat."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated. Please log in to continue.\",\"errors\":null}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Update the specified resource in storage.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/owner\/theaters\/:theater_id\/screens\/:screen_id\/seats\/:id\/update",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/owner\/theaters\/:theater_id\/screens\/:screen_id\/seats\/:id\/update",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                },
+                                {
+                                    "id": "screen_id",
+                                    "key": "screen_id",
+                                    "value": 1,
+                                    "description": "The ID of the screen."
+                                },
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the seat."
+                                }
+                            ]
+                        },
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"type\":\"premium\",\"is_active\":false}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Remove the specified resource from storage.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/owner\/theaters\/:theater_id\/screens\/:screen_id\/seats\/:id\/delete",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/owner\/theaters\/:theater_id\/screens\/:screen_id\/seats\/:id\/delete",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                },
+                                {
+                                    "id": "screen_id",
+                                    "key": "screen_id",
+                                    "value": 1,
+                                    "description": "The ID of the screen."
+                                },
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the seat."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Display a listing of the resource.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/owner\/theaters\/:theater_id\/screens\/:screen_id\/movie-shows",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/owner\/theaters\/:theater_id\/screens\/:screen_id\/movie-shows",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                },
+                                {
+                                    "id": "screen_id",
+                                    "key": "screen_id",
+                                    "value": 1,
+                                    "description": "The ID of the screen."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated. Please log in to continue.\",\"errors\":null}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Store a newly created resource in storage.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/owner\/theaters\/:theater_id\/screens\/:screen_id\/movie-shows\/create",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/owner\/theaters\/:theater_id\/screens\/:screen_id\/movie-shows\/create",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                },
+                                {
+                                    "id": "screen_id",
+                                    "key": "screen_id",
+                                    "value": 1,
+                                    "description": "The ID of the screen."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"movie_id\":16,\"screen_id\":16,\"duration\":4326.41688,\"price\":4326.41688,\"scheduled_at\":\"2052-12-28\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Display the specified resource.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/owner\/theaters\/:theater_id\/screens\/:screen_id\/movie-shows\/:movie_show_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/owner\/theaters\/:theater_id\/screens\/:screen_id\/movie-shows\/:movie_show_id",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                },
+                                {
+                                    "id": "screen_id",
+                                    "key": "screen_id",
+                                    "value": 1,
+                                    "description": "The ID of the screen."
+                                },
+                                {
+                                    "id": "movie_show_id",
+                                    "key": "movie_show_id",
+                                    "value": 1,
+                                    "description": "The ID of the movie show."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated. Please log in to continue.\",\"errors\":null}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Update the specified resource in storage.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/owner\/theaters\/:theater_id\/screens\/:screen_id\/movie-shows\/:movie_show_id\/update",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/owner\/theaters\/:theater_id\/screens\/:screen_id\/movie-shows\/:movie_show_id\/update",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                },
+                                {
+                                    "id": "screen_id",
+                                    "key": "screen_id",
+                                    "value": 1,
+                                    "description": "The ID of the screen."
+                                },
+                                {
+                                    "id": "movie_show_id",
+                                    "key": "movie_show_id",
+                                    "value": 1,
+                                    "description": "The ID of the movie show."
+                                }
+                            ]
+                        },
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"movie_id\":16,\"theater_id\":16,\"screen_id\":16,\"duration\":16}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Remove the specified resource from storage.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/owner\/theaters\/:theater_id\/screens\/:screen_id\/movie-shows\/:movie_show_id\/delete",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/owner\/theaters\/:theater_id\/screens\/:screen_id\/movie-shows\/:movie_show_id\/delete",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                },
+                                {
+                                    "id": "screen_id",
+                                    "key": "screen_id",
+                                    "value": 1,
+                                    "description": "The ID of the screen."
+                                },
+                                {
+                                    "id": "movie_show_id",
+                                    "key": "movie_show_id",
+                                    "value": 1,
+                                    "description": "The ID of the movie show."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "POST api\/v1\/payments\/initiate",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/payments\/initiate",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/payments\/initiate"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"booking_code\":\"architecto\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "POST api\/v1\/payments\/verify",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/payments\/verify",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/payments\/verify"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"razorpay_order_id\":\"architecto\",\"razorpay_payment_id\":\"architecto\",\"razorpay_signature\":\"architecto\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Display a listing of the resource.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/theater",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/theater"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated. Please log in to continue.\",\"errors\":null}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Display the specified resource.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/theater\/:theater_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/theater\/:theater_id",
+                            "variable": [
+                                {
+                                    "id": "theater_id",
+                                    "key": "theater_id",
+                                    "value": 1,
+                                    "description": "The ID of the theater."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated. Please log in to continue.\",\"errors\":null}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Display a listing of the resource.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/shows",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/shows"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated. Please log in to continue.\",\"errors\":null}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Display the specified resource.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/shows\/:movie_show_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/shows\/:movie_show_id",
+                            "variable": [
+                                {
+                                    "id": "movie_show_id",
+                                    "key": "movie_show_id",
+                                    "value": "architecto",
+                                    "description": "The ID of the movie show."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated. Please log in to continue.\",\"errors\":null}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "GET api\/v1\/shows\/{movie_show_id}\/seats",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/shows\/:movie_show_id\/seats",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/shows\/:movie_show_id\/seats",
+                            "variable": [
+                                {
+                                    "id": "movie_show_id",
+                                    "key": "movie_show_id",
+                                    "value": "architecto",
+                                    "description": "The ID of the movie show."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated. Please log in to continue.\",\"errors\":null}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Display a listing of the resource.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/bookings",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/bookings"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated. Please log in to continue.\",\"errors\":null}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Store a newly created resource in storage.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/bookings\/confirm",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/bookings\/confirm"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"show_id\":16,\"seats\":[{\"id\":16}]}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Display the specified resource.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/bookings\/:booking_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/bookings\/:booking_id",
+                            "variable": [
+                                {
+                                    "id": "booking_id",
+                                    "key": "booking_id",
+                                    "value": 16,
+                                    "description": "The ID of the booking."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"status\":false,\"message\":\"Unauthenticated. Please log in to continue.\",\"errors\":null}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Cancel the specified booking.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/bookings\/:booking_id\/cancel",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/bookings\/:booking_id\/cancel",
+                            "variable": [
+                                {
+                                    "id": "booking_id",
+                                    "key": "booking_id",
+                                    "value": 16,
+                                    "description": "The ID of the booking."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ],
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "key",
+                "type": "string"
+            }
+        ]
+    }
+}
