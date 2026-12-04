@@ -10,13 +10,16 @@ use App\Http\Resources\MovieShow\MovieShowResource;
 use App\Models\MovieShow;
 use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
+use Knuckles\Scribe\Attributes\{Group, Subgroup};
 
+#[Group('User')]
+#[Subgroup('Shows')]
 class MovieShowController extends Controller
 {
     use ApiResponse;
 
     /**
-     * Display a listing of the resource.
+     * List shows
      */
     public function index(): JsonResponse
     {
@@ -31,7 +34,7 @@ class MovieShowController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Get a show
      */
     public function show(MovieShow $show): JsonResponse
     {

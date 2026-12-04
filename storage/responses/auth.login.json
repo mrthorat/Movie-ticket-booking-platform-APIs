@@ -1,0 +1,16 @@
+{
+    "status": true,
+    "message": "User logged in successfully!",
+    "data": {
+        "access_token": "2|ENWi77gdHS34FSTSsF9UevHBGnRol7BRTmThMmOecf8120a3",
+        "user": {
+            "id": 3,
+            "name": "Viewer User",
+            "email": "user@portal.me",
+            "created_at": "2026-12-04T19:21:12+00:00",
+            "roles": [
+                "user"
+            ]
+        }
+    }
+}

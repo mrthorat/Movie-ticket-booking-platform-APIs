@@ -1,0 +1,8 @@
+{
+    "message": "Selected seat(s) are not available.",
+    "errors": {
+        "seats": [
+            "Selected seat(s) are not available."
+        ]
+    }
+}

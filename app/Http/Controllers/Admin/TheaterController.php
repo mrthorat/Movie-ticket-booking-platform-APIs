@@ -11,13 +11,16 @@ use App\Http\Resources\Theater\TheaterResource;
 use App\Models\Theater;
 use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
+use Knuckles\Scribe\Attributes\{Group, Subgroup};
 
+#[Group('Admin', 'Endpoints for platform administrators. Requires a token from an account with the `admin` role.')]
+#[Subgroup('Theaters')]
 class TheaterController extends Controller
 {
     use ApiResponse;
 
     /**
-     * Display a listing of the resource.
+     * List theaters
      */
     public function index(): JsonResponse
     {
@@ -31,7 +34,7 @@ class TheaterController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Add a theater
      */
     public function store(StoreTheaterRequest $request): JsonResponse
     {
@@ -40,7 +43,7 @@ class TheaterController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Get a theater
      */
     public function show(Theater $theater)
     {
@@ -48,7 +51,7 @@ class TheaterController extends Controller
     }
 
     /**
-     * Update the specified resource in storage.
+     * Update a theater
      */
     public function update(UpdateTheaterRequest $request, Theater $theater): JsonResponse
     {
@@ -60,7 +63,7 @@ class TheaterController extends Controller
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Delete a theater
      */
     public function destroy(Theater $theater): JsonResponse
     {

@@ -18,15 +18,24 @@ return [
 
     // Text to place in the "Introduction" section, right after the `description`. Markdown and HTML are supported.
     'intro_text' => <<<'INTRO'
-            This documentation aims to provide all the information you need to work with our API.
+            Endpoints are grouped by the role that can call them: **Public**, **All roles**, **User**, **Owner** and **Admin**.
 
-            <aside>As you scroll, you'll see code examples for working with the API in different programming languages in the dark area to the right (or as part of the content on mobile).
-            You can switch the language used with the tabs at the top right (or from the nav menu at the top left on mobile).</aside>
+            A typical booking goes like this:
+
+            1. Log in (or register) to get a token.
+            2. List shows, then get the seat map for one.
+            3. Book seats. They are held for 15 minutes.
+            4. Start a payment and complete it with Razorpay Checkout.
+            5. Razorpay's webhook confirms the booking.
+
+            Responses use the shape `{"status": bool, "message": string, "data" | "errors": ...}`. Validation errors (422) use Laravel's `{"message", "errors"}` shape.
+
+            <aside>The examples assume the API runs locally with <code>php artisan serve</code>.</aside>
         INTRO,
 
     // The base URL displayed in the docs.
     // If you're using `laravel` type, you can set this to a dynamic string, like '{{ config("app.tenant_url") }}' to get a dynamic base URL.
-    'base_url' => config('app.url'),
+    'base_url' => 'http://localhost:8000',
 
     // Routes to include in the docs
     'routes' => [
@@ -46,7 +55,8 @@ return [
 
             // Exclude these routes even if they matched the rules above.
             'exclude' => [
-                // 'GET /health', 'admin.*'
+                // Same handler as GET api/v1/user; documented there.
+                'GET api/v1/owner',
             ],
         ],
     ],
@@ -123,10 +133,10 @@ return [
 
         // Placeholder your users will see for the auth parameter in the example requests.
         // Set this to null if you want Scribe to use a random value as placeholder instead.
-        'placeholder' => '{YOUR_AUTH_KEY}',
+        'placeholder' => '{YOUR_TOKEN}',
 
         // Any extra authentication-related info for your users. Markdown and HTML are supported.
-        'extra_info' => 'Get a token from <code>POST /api/login</code>.',
+        'extra_info' => 'Get a token from <code>POST /api/login</code> or <code>POST /api/register</code>. Tokens expire after 24 hours.',
     ],
 
     // Example requests for each endpoint will be shown in each of these languages.
@@ -179,7 +189,13 @@ return [
         // You can override this by listing the groups, subgroups and endpoints here in the order you want them.
         // See https://scribe.knuckles.wtf/blog/laravel-v4#easier-sorting and https://scribe.knuckles.wtf/laravel/reference/config#order for details
         // Note: does not work for `external` docs types
-        'order' => [],
+        'order' => [
+            'Public' => ['Authentication', 'Movies', 'Webhooks'],
+            'All roles' => ['Account'],
+            'User' => ['Theaters', 'Shows', 'Seats', 'Bookings', 'Payments'],
+            'Owner' => ['Theaters', 'Screens', 'Seats', 'Movie shows'],
+            'Admin' => ['Theaters', 'Theater owners', 'Screens', 'Seats', 'Movie shows'],
+        ],
     ],
 
     // Custom logo path. This will be used as the value of the src attribute for the <img> tag,
@@ -235,7 +251,16 @@ return [
         'responses' => configureStrategy(
             Defaults::RESPONSES_STRATEGIES,
             Strategies\Responses\ResponseCalls::withSettings(
-                only: ['GET *'],
+                // Call only the GET routes a `user` token can reach; admin and
+                // owner routes would only record 403s. Never call POST routes:
+                // payments/initiate would create real Razorpay orders.
+                only: [
+                    'GET api/movies*',
+                    'GET api/v1/user',
+                    'GET api/v1/theater*',
+                    'GET api/v1/shows*',
+                    'GET api/v1/bookings*',
+                ],
                 // Recommended: disable debug mode in response calls to avoid error stack traces in responses
                 config: [
                     'app.debug' => false,

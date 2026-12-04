@@ -12,13 +12,16 @@ use App\Models\Screen;
 use App\Models\Theater;
 use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
+use Knuckles\Scribe\Attributes\{Group, Subgroup};
 
+#[Group('Owner')]
+#[Subgroup('Screens')]
 class ScreenController extends Controller
 {
     use ApiResponse;
 
     /**
-     * Display a listing of the resource.
+     * List screens
      */
     public function index(Theater $theater): JsonResponse
     {
@@ -35,7 +38,7 @@ class ScreenController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Add a screen
      */
     public function store(Theater $theater, StoreScreenRequest $request): JsonResponse
     {
@@ -48,7 +51,7 @@ class ScreenController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Get a screen
      */
     public function show(Theater $theater, Screen $screen): JsonResponse
     {
@@ -58,7 +61,7 @@ class ScreenController extends Controller
     }
 
     /**
-     * Update the specified resource in storage.
+     * Update a screen
      */
     public function update(UpdateScreenRequest $request, Theater $theater, Screen $screen): JsonResponse
     {
@@ -72,7 +75,7 @@ class ScreenController extends Controller
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Delete a screen
      */
     public function destroy(Theater $theater, Screen $screen): JsonResponse
     {

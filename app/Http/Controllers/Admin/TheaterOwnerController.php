@@ -12,7 +12,10 @@ use App\Services\Theater\TheaterOwnerService;
 use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Knuckles\Scribe\Attributes\{BodyParam, Group, Subgroup};
 
+#[Group('Admin')]
+#[Subgroup('Theater owners')]
 class TheaterOwnerController extends Controller
 {
     use ApiResponse;
@@ -24,7 +27,7 @@ class TheaterOwnerController extends Controller
     }
 
     /**
-     * Display a listing of the resource.
+     * List a theater's owners
      */
     public function index(Theater $theater)
     {
@@ -37,8 +40,9 @@ class TheaterOwnerController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Assign an owner
      */
+    #[BodyParam('user_id', 'integer', 'ID of the user to assign as an owner of this theater.', example: 2)]
     public function store(Request $request, Theater $theater): JsonResponse
     {
         $this->service->assign($theater, $request->input('user_id'));
@@ -46,7 +50,7 @@ class TheaterOwnerController extends Controller
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Remove an owner
      */
     public function destroy(Theater $theater, User $user): JsonResponse
     {

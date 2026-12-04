@@ -6,13 +6,16 @@ use App\Http\Resources\Theater\TheaterResource;
 use App\Models\Theater;
 use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
+use Knuckles\Scribe\Attributes\{Group, Subgroup};
 
+#[Group('User', 'Endpoints for customers. Requires a token from an account with the `user` role.')]
+#[Subgroup('Theaters')]
 class TheaterController extends Controller
 {
     use ApiResponse;
 
     /**
-     * Display a listing of the resource.
+     * List theaters
      */
     public function index(): JsonResponse
     {
@@ -26,7 +29,7 @@ class TheaterController extends Controller
     }
     
     /**
-     * Display the specified resource.
+     * Get a theater
      */
     public function show(Theater $theater)
     {

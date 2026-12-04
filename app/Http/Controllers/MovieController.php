@@ -8,7 +8,11 @@ use App\Services\MovieService;
 use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Knuckles\Scribe\Attributes\{Group, Subgroup, Unauthenticated, UrlParam};
 
+#[Group('Public')]
+#[Subgroup('Movies')]
+#[Unauthenticated]
 class MovieController extends Controller
 {
     use ApiResponse;
@@ -19,8 +23,9 @@ class MovieController extends Controller
     ) {}
 
     /**
-     * GET /movies/latest/{page?}
-     * Returns latest released movies from DB.
+     * List latest movies
+     *
+     * Released movies from the local catalogue, newest first.
      */
     public function index(): JsonResponse
     {
@@ -33,10 +38,12 @@ class MovieController extends Controller
     }
 
     /**
-     * GET /movies/{id}
-     * Returns details of a single movie by TMDB external ID.
-     * Returns 404 if not found in DB and API is unreachable.
+     * Get a movie
+     *
+     * Looks the movie up by its TMDB id in the local catalogue, then falls
+     * back to the TMDB API. Returns 404 when neither has it.
      */
+    #[UrlParam('id', 'integer', "The movie's TMDB id.", example: 900000001)]
     public function show(int $id): JsonResponse
     {
         try {
@@ -50,8 +57,9 @@ class MovieController extends Controller
     }
 
     /**
-     * GET /movies/upcoming/{page?}
-     * Returns upcoming movies — DB first, API fallback.
+     * List upcoming movies
+     *
+     * From the local catalogue, falling back to the TMDB API.
      */
     public function upcoming(): JsonResponse
     {
@@ -64,8 +72,9 @@ class MovieController extends Controller
     }
 
     /**
-     * GET /movies/search?query=...
-     * Searches movies from DB by title or overview.
+     * Search movies
+     *
+     * Matches the query against movie titles and overviews.
      */
     public function search(Request $request): JsonResponse
     {

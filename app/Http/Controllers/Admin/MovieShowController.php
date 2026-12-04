@@ -12,13 +12,16 @@ use App\Models\MovieShow;
 use App\Models\Theater;
 use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
+use Knuckles\Scribe\Attributes\{Group, Subgroup};
 
+#[Group('Admin')]
+#[Subgroup('Movie shows')]
 class MovieShowController extends Controller
 {
     use ApiResponse;
 
     /**
-     * Display a listing of the resource.
+     * List a theater's shows
      */
     public function index(Theater $theater): JsonResponse
     {
@@ -34,7 +37,9 @@ class MovieShowController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Schedule a show
+     *
+     * Creates the show and fills its seat map from the screen's seats.
      */
     public function store(Theater $theater, StoreMovieShowRequest $request): JsonResponse
     {
@@ -46,7 +51,7 @@ class MovieShowController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Get a show
      */
     public function show(MovieShow $show): JsonResponse
     {
@@ -57,7 +62,7 @@ class MovieShowController extends Controller
     }
 
     /**
-     * Update the specified resource in storage.
+     * Update a show
      */
     public function update(UpdateMovieShowRequest $request, MovieShow $show): JsonResponse
     {
@@ -69,7 +74,7 @@ class MovieShowController extends Controller
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Delete a show
      */
     public function destroy(MovieShow $show): JsonResponse
     {

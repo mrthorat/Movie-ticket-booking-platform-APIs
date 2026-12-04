@@ -8,7 +8,10 @@ use App\Models\Booking;
 use App\Services\BookingService;
 use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
+use Knuckles\Scribe\Attributes\{Group, Response, ResponseFromFile, Subgroup};
 
+#[Group('User')]
+#[Subgroup('Bookings')]
 class BookingController extends Controller
 {
     use ApiResponse;
@@ -18,7 +21,7 @@ class BookingController extends Controller
     ) {}
 
     /**
-     * Display a listing of the resource.
+     * List your bookings
      */
     public function index(): JsonResponse
     {
@@ -30,8 +33,17 @@ class BookingController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Book seats
+     *
+     * Holds the seats for 15 minutes and creates a `reserved` booking. Start a
+     * payment before the hold expires, or the seats are released.
+     *
+     * If two people book the same seat at the same moment, exactly one
+     * succeeds; the other receives 409.
      */
+    #[ResponseFromFile('storage/responses/booking.confirm.json', 200)]
+    #[ResponseFromFile('storage/responses/booking.confirm.422.json', 422, description: 'A selected seat is already taken.')]
+    #[Response('{"status": false, "message": "The selected seat(s) are not found.", "errors": null}', 409, 'Another booking took a seat at the same moment.')]
     public function store(StoreBookingRequest $request): JsonResponse
     {
         $this->authorize('create', Booking::class);
@@ -44,8 +56,9 @@ class BookingController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Get a booking
      */
+    #[ResponseFromFile('storage/responses/booking.confirm.json', 200, merge: ['message' => 'Booking details'])]
     public function show(Booking $booking): JsonResponse
     {
         $this->authorize('view', $booking);
@@ -56,8 +69,11 @@ class BookingController extends Controller
     }
 
     /**
-     * Cancel the specified booking.
+     * Cancel a booking
+     *
+     * Releases the seats. A confirmed (paid) booking cannot be cancelled.
      */
+    #[Response('{"status": false, "message": "Booking cannot be cancelled in its current state.", "errors": null}', 409, 'The booking is already confirmed, expired or failed.')]
     public function cancel(Booking $booking)
     {
         $this->authorize('delete', $booking);

@@ -10,14 +10,24 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
+use Knuckles\Scribe\Attributes\{Group, Response as ResponseExample, ResponseFromFile, Subgroup, Unauthenticated};
 
 class AuthenticatedSessionController extends Controller
 {
     use ApiResponse;
 
     /**
-     * Create and store an auth token.
+     * Log in
+     *
+     * Returns an API token. Send it as `Authorization: Bearer {token}`.
+     * Tokens expire after 24 hours.
      */
+    #[Group('Public')]
+    #[Subgroup('Authentication')]
+    #[Unauthenticated]
+    #[ResponseFromFile('storage/responses/auth.login.json', 200)]
+    #[ResponseExample('{"status": false, "message": "Please enter valid password.", "errors": null}', 422, 'Wrong password.')]
+    #[ResponseExample('{"message": "Too Many Attempts."}', 429, 'More than 10 login or register requests in a minute from one IP.')]
     public function store(LoginRequest $request): JsonResponse
     {
         $credentials = $request->validated();
@@ -40,8 +50,12 @@ class AuthenticatedSessionController extends Controller
     }
 
     /**
-     * Remove an auth token
+     * Log out
+     *
+     * Revokes the token used for this request.
      */
+    #[Group('All roles', 'Endpoints for any signed-in account, whatever its role.')]
+    #[Subgroup('Account')]
     public function destroy(Request $request):JsonResponse
     {
         $request->user()->currentAccessToken()->delete();
@@ -49,6 +63,13 @@ class AuthenticatedSessionController extends Controller
         return $this->noContent("User Log out sucessfully!");
     }
 
+    /**
+     * Get your profile
+     *
+     * Returns the signed-in account and its roles.
+     */
+    #[Group('All roles')]
+    #[Subgroup('Account')]
     public function loggedUser(): JsonResponse {
         return $this->success(
             data: new UserResource(auth()->user()),

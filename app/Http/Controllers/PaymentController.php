@@ -8,7 +8,10 @@ use App\Services\Payment\PaymentService;
 use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Knuckles\Scribe\Attributes\{Group, ResponseFromFile, Subgroup};
 
+#[Group('User')]
+#[Subgroup('Payments')]
 class PaymentController extends Controller
 {
     use ApiResponse;
@@ -19,6 +22,14 @@ class PaymentController extends Controller
     ) {
     }
 
+    /**
+     * Start a payment
+     *
+     * Creates a Razorpay order for a `reserved` booking. Open Razorpay
+     * Checkout with the returned order id and key. The booking is confirmed
+     * only when Razorpay's webhook reports the payment as captured.
+     */
+    #[ResponseFromFile('storage/responses/payment.initiate.json', 200)]
     public function initiate(Request $request): JsonResponse
     {
         $request->validate([
@@ -42,6 +53,12 @@ class PaymentController extends Controller
             message: 'Payment order created successfullly.');
     }
 
+    /**
+     * Verify a payment signature
+     *
+     * Checks the signature Razorpay Checkout returns to the client. This does
+     * not confirm the booking; the webhook does.
+     */
     public function verify(Request $request): JsonResponse
     {
         $request->validate([

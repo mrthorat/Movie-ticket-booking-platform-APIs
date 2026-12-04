@@ -1,0 +1,49 @@
+{
+    "status": true,
+    "message": "Show booked successfully!",
+    "data": {
+        "id": 1,
+        "code": "3f6c1e77-ebf6-4357-88d2-0b33dfea2496",
+        "status": "reserved",
+        "total_amount": 500,
+        "booked_at": "2026-12-04T19:21:12+00:00",
+        "confirmed_at": null,
+        "seats": [
+            {
+                "id": 1,
+                "price_paid": 250,
+                "row": "A",
+                "number": 1,
+                "type": "standard"
+            },
+            {
+                "id": 2,
+                "price_paid": 250,
+                "row": "A",
+                "number": 2,
+                "type": "standard"
+            }
+        ],
+        "show": {
+            "id": 1,
+            "movie_id": 1,
+            "screen_id": 1,
+            "scheduled_at": "2026-12-05T18:00:00+00:00",
+            "movie": {
+                "id": 1,
+                "title": "Demo Movie"
+            },
+            "screen": {
+                "id": 1,
+                "theater_id": 1,
+                "name": "Demo Screen",
+                "type": "2d",
+                "theater": {
+                    "id": 1,
+                    "name": "Kilback PLC Theater",
+                    "address": "1880 Bryce Lane\nEast Rubie, SC 06680"
+                }
+            }
+        }
+    }
+}

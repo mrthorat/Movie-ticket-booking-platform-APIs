@@ -1,0 +1,11 @@
+{
+    "status": true,
+    "message": "Payment order created successfullly.",
+    "data": {
+        "gateway_order_id": "order_Pz4tLqI3xY8aBc",
+        "amount": 50000,
+        "currency": "INR",
+        "key_id": "rzp_test_XXXXXXXXXXXXXX",
+        "booking_code": "3f6c1e77-ebf6-4357-88d2-0b33dfea2496"
+    }
+}

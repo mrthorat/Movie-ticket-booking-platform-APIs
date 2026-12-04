@@ -23,3 +23,7 @@ yarn-error.log
 /.vscode
 /.zed
 *.zip
+
+# Scribe's intermediate output. Rebuilt on every `scribe:generate`, and it
+# records the auth token used for response calls. The published docs are in docs/api.
+/.scribe
