@@ -12,11 +12,11 @@ class SeatController extends Controller
 {
     use ApiResponse;
 
-    public function index(MovieShow $movieShow): JsonResponse
+    public function index(MovieShow $show): JsonResponse
     {
         return $this->success(
             data: MovieShowSeatResource::collection(
-                $movieShow->seats()
+                $show->seats()
                 ->orderBy('row')
                 ->orderBy('number')
                 ->without('movieShow')

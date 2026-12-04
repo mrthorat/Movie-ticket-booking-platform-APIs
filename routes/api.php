@@ -67,12 +67,12 @@ Route::group([
             ->scopeBindings()
             ->group(function () {
                 Route::get('/', 'index');
-                Route::get('/{movie_show}', 'show')
+                Route::get('/{show}', 'show')
                     ->middleware('permission:Read Movie Show');
             });
 
         Route::controller(SeatController::class)
-            ->prefix('shows/{movie_show}/seats')
+            ->prefix('shows/{show}/seats')
             ->scopeBindings()
             ->group(function () {
                 Route::get('/', 'index');

@@ -55,13 +55,13 @@ class MovieShowController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Theater $theater, Screen $screen, MovieShow $movieShow): JsonResponse
+    public function show(Theater $theater, Screen $screen, MovieShow $show): JsonResponse
     {
-        $movieShow = MovieShow::with('screen.theater')->findOrFail($movieShow->id);
-        $this->authorize('view', $movieShow);
+        $show->load('screen.theater');
+        $this->authorize('view', $show);
 
         return $this->success(
-            data: new MovieShowResource($movieShow),
+            data: new MovieShowResource($show),
             message: "Movie show details",
         );
     }
@@ -69,14 +69,14 @@ class MovieShowController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Theater $theater, Screen $screen, UpdateMovieShowRequest $request, MovieShow $movieShow): JsonResponse
+    public function update(Theater $theater, Screen $screen, UpdateMovieShowRequest $request, MovieShow $show): JsonResponse
     {
-        $movieShow = MovieShow::with('screen.theater')->findOrFail($movieShow->id);
-        $this->authorize('update', $movieShow);
+        $show->load('screen.theater');
+        $this->authorize('update', $show);
 
-        $movieShow->update($request->validated());
+        $show->update($request->validated());
         return $this->success(
-            data: new MovieShowResource($movieShow->fresh()),
+            data: new MovieShowResource($show->fresh()),
             message: "Movie details update successfully!",
         );
     }
@@ -84,12 +84,12 @@ class MovieShowController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Theater $theater, Screen $screen, MovieShow $movieShow): JsonResponse
+    public function destroy(Theater $theater, Screen $screen, MovieShow $show): JsonResponse
     {
-        $movieShow = MovieShow::with('screen.theater')->findOrFail($movieShow->id);
-        $this->authorize('delete', $movieShow);
+        $show->load('screen.theater');
+        $this->authorize('delete', $show);
 
-        $movieShow->delete();
+        $show->delete();
 
         return $this->noContent("Movie show deleted successfully!");
     }

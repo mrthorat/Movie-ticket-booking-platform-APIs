@@ -33,10 +33,10 @@ class MovieShowController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(MovieShow $movieShow): JsonResponse
+    public function show(MovieShow $show): JsonResponse
     {
         return $this->success(
-            data: new MovieShowResource($movieShow),
+            data: new MovieShowResource($show),
             message: "Movie show details",
         );
     }

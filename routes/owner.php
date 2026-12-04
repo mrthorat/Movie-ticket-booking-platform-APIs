@@ -78,13 +78,13 @@ Route::group([
                 Route::post('/create', 'store')
                     ->name('.create')
                     ->middleware('permission:Create Movie Show');
-                Route::get('/{movie_show}', 'show')
+                Route::get('/{show}', 'show')
                     ->name('.show')
                     ->middleware('permission:Read Movie Show');
-                Route::patch('/{movie_show}/update', 'update')
+                Route::patch('/{show}/update', 'update')
                     ->name('.update')
                     ->middleware('permission:Edit Movie Show');
-                Route::delete('/{movie_show}/delete', 'destroy')
+                Route::delete('/{show}/delete', 'destroy')
                     ->name('.destroy')
                     ->middleware('permission:Delete Movie Show');
             });
