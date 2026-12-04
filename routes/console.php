@@ -15,3 +15,6 @@ Artisan::command('inspire', function () {
 Schedule::job(new FetchUpcomingMoviesJob('hi'))->everyFifteenMinutes();
 Schedule::job(new UnlockShowSeatsJob())
     ->everyMinute();
+
+// Delete tokens that expired more than a day ago.
+Schedule::command('sanctum:prune-expired --hours=24')->daily();

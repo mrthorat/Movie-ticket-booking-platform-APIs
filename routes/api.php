@@ -13,8 +13,11 @@ use App\Http\Controllers\{
 };
 use Illuminate\Support\Facades\Route;
 
-Route::post('/register', UserRegistrationController::class);
-Route::post('/login', [AuthenticatedSessionController::class, 'store']);
+// 10 requests per minute per IP, shared by login and register.
+Route::middleware('throttle:10,1')->group(function () {
+    Route::post('/register', UserRegistrationController::class);
+    Route::post('/login', [AuthenticatedSessionController::class, 'store']);
+});
 
 Route::post('/webhooks/razorpay', WebhookController::class);
 
