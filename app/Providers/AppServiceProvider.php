@@ -12,6 +12,7 @@ use App\Services\ExternalApi\Http\ApiClient;
 use App\Services\ExternalApi\TmdbApiService;
 use App\Services\Payment\Contracts\PaymentGatewayInterface;
 use App\Services\Payment\RazorpayService;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Razorpay\Api\Api as Razorpay;
 
@@ -49,6 +50,16 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        Route::patterns([
+            'theater'    => '[0-9]{1,18}',
+            'screen'     => '[0-9]{1,18}',
+            'seat'       => '[0-9]{1,18}',
+            'movie_show' => '[0-9]{1,18}',
+            'show'       => '[0-9]{1,18}',
+            'booking'    => '[0-9]{1,18}',
+            'user'       => '[0-9]{1,18}',
+        ]);
+
         MovieShow::observe(MovieShowObserver::class);
     }
 }
