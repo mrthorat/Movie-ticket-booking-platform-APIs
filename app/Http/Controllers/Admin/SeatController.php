@@ -16,13 +16,18 @@ use App\Http\Resources\Seat\SeatResource;
 use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Knuckles\Scribe\Attributes\{Group, Subgroup};
 
+#[Group('Admin')]
+#[Subgroup('Seats')]
 class SeatController extends Controller
 {
     use ApiResponse;
 
     /**
-     * Display a listing of the resource.
+     * List seats
+     *
+     * The physical seats of a screen, ordered by row and number.
      */
     public function index(Theater $theater, Screen $screen): JsonResponse
     {
@@ -31,13 +36,16 @@ class SeatController extends Controller
                 ->orderBy('row')
                 ->orderBy('number')
                 ->without('screen')
+                ->get()
             ),
             message: "Seats for screen"
         );
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Add seats
+     *
+     * Adds several seats to a screen in one request.
      */
     public function store(StoreSeatRequest $request, Theater $theater, Screen $screen): JsonResponse
     {
@@ -61,7 +69,7 @@ class SeatController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Get a seat
      */
     public function show(Theater $theater, Screen $screen, Seat $seat): JsonResponse
     {
@@ -69,7 +77,7 @@ class SeatController extends Controller
     }
 
     /**
-     * Update the specified resource in storage.
+     * Update a seat
      */
     public function update(UpdateSeatRequest $request, Theater $theater, Screen $screen, Seat $seat)
     {
@@ -84,7 +92,7 @@ class SeatController extends Controller
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Delete a seat
      */
     public function destroy(Theater $theater, Screen $screen, Seat $seat): JsonResponse
     {
