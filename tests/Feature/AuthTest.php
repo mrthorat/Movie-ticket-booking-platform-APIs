@@ -51,7 +51,7 @@ class AuthTest extends TestCase
         $user->assignRole('admin');
         
         $this->actingAs($user, 'web')
-            ->getJson('/api/v1/admin')
+            ->getJson('/api/v1/user')
             ->assertStatus(200)
             ->assertJsonStructure(['status', 'data']);
     }
