@@ -3,6 +3,7 @@
 namespace App\Policies;
 
 use App\Models\Seat;
+use App\Models\Theater;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
 
@@ -23,9 +24,9 @@ class SeatPolicy extends OwnerPolicy
     /**
      * Determine whether the user can view any models.
      */
-    public function viewAny(User $user): bool
+    public function viewAny(User $user, Theater $theater): bool
     {
-        return $user->hasRole('owner');
+        return $this->ownsCurrentTheater($user, $theater);
     }
 
     /**
@@ -39,9 +40,9 @@ class SeatPolicy extends OwnerPolicy
     /**
      * Determine whether the user can create models.
      */
-    public function create(User $user): bool
+    public function create(User $user, Theater $theater): bool
     {
-        return $user->hasRole('owner');
+        return $this->ownsCurrentTheater($user, $theater);
     }
 
     /**
