@@ -25,10 +25,10 @@ class StoreSeatRequest extends FormRequest
     {
         return [
             'seats' => ["required", "array", "min:1"],
-            'seats*.row' => ["required", "string", "max:2"],
-            'seats*.number' => ["required", "integer", "max:99"],
-            'seats*.type' => ["required", Rule::in(Seat::TYPES)],
-            'seats*.is_active' => ["required", "boolean"],
+            'seats.*.row' => ["required", "string", "max:2"],
+            'seats.*.number' => ["required", "integer", "max:99"],
+            'seats.*.type' => ["required", Rule::in(Seat::TYPES)],
+            'seats.*.is_active' => ["required", "boolean"],
         ];
     }
 }
