@@ -22,9 +22,9 @@ class UpdateMovieShowRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'movie_id' => "required|int|exists:movies, id",
-            'theater_id' => "required|int|exists:theaters, id",
-            'screen_id' => "required|int|exists:screens, id",
+            'movie_id' => "required|int|exists:movies,id",
+            'theater_id' => "required|int|exists:theaters,id",
+            'screen_id' => "required|int|exists:screens,id",
             'duration' => "int",
         ];
     }
