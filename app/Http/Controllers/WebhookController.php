@@ -37,7 +37,7 @@ class WebhookController extends Controller
     public function __invoke(Request $request): Response
     {
         $rawPayload = $request->getContent();
-        $signature = $request->header('X-Razorpay-Signature');
+        $signature = (string) $request->header('X-Razorpay-Signature');
 
         if (!$this->gateway->verifySignature($rawPayload, $signature)) {
             return response('Invalid signature.', 400);

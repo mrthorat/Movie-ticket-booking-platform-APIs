@@ -43,6 +43,10 @@ class RazorpayService implements PaymentGatewayInterface
      */
     public function verifySignature(string $payload, string $signature): bool
     {
+        if (empty($signature)) {
+            return false;
+        }
+
         $expected = hash_hmac('sha256', $payload, config('razorpay.webhook.secret'));
         return hash_equals($expected, $signature);
     }
