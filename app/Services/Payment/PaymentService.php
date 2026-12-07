@@ -72,33 +72,40 @@ class PaymentService
             return;
         }
 
-        $gatewayOrderId = $paymentEntity['order_id'];
-        $gatewayPaymentId = $paymentEntity['id'];
+        DB::transaction(function () use ($paymentEntity) {
 
-        $payment = Payment::where('gateway_order_id', $gatewayOrderId)->first();
-        if(!$payment){
-            Log::warning('Webhook recieved from unknown order.', [
-                'gateway_order_id' => $gatewayOrderId,
-            ]);
+            $payment = Payment::where('gateway_order_id', $paymentEntity['order_id'])
+                ->where('status', '!=', Payment::STATUS_CAPTURED)
+                ->lockForUpdate()
+                ->first();
+            if(!$payment){
+                Log::warning('Payment not found or already captured.', [
+                    'gateway_order_id' => $paymentEntity['order_id'],
+                ]);
 
-            return;
-        } else if($payment->status === Payment::STATUS_CAPTURED){
-            Log::warning('Payment was already captured!', [
-                'gateway_order_id' => $gatewayOrderId,
-            ]);
+                return;
+            }
 
-            return;
-        }
-
-        $booking = $payment->booking;
-
-        DB::transaction(function () use ($payment, $booking, $paymentEntity, $gatewayPaymentId) {
             $payment->update([
-                'gateway_payment_id' => $gatewayPaymentId,
+                'gateway_payment_id' => $paymentEntity['id'],
                 'status' => Payment::STATUS_CAPTURED,
                 'gateway_response' => $paymentEntity,
                 'paid_at' => now(),
             ]);
+
+            $booking = Booking::where('id', $payment->booking_id)
+                ->whereIn('status', Booking::ACTIVE_STATUSES)
+                ->lockForUpdate()
+                ->first();
+
+            if(!$booking){
+                Log::critical('Captured payment for inactive booking: Refund required', [
+                    'booking_id' => $payment->booking_id,
+                    'gateway_order_id' => $paymentEntity['order_id'],
+                ]);
+
+                return;
+            }
 
             $seatIds = $booking->bookingSeats()->pluck('show_seat_id');
             ShowSeat::whereIn('id', $seatIds)

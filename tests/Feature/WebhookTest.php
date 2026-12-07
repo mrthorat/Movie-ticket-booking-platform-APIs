@@ -236,6 +236,21 @@ class WebhookTest extends TestCase
         $this->assertSame(Booking::STATUS_EXPIRED, $payment->fresh()->booking->status);
     }
 
+    #[Test]
+    public function a_late_payment_captured_webhook_records_the_payment_but_keeps_the_booking_expired(): void
+    {
+        $payment = $this->makePendingPayment();
+
+        app(BookingService::class)->releaseHold($payment->booking_id, Booking::STATUS_EXPIRED);
+
+        $this->sendWebhook('payment.captured')->assertNoContent();
+
+        $booking = $payment->fresh()->booking;
+        $this->assertBookingConfirmed($payment);
+        $this->assertSame(Booking::STATUS_EXPIRED, $booking->status);
+        $this->assertSame(ShowSeat::STATUS_AVAILABLE, $this->showSeatOf($booking)->status);
+    }
+
     // ----------------------------------------------------- arrange helpers
 
     private function makeUser(): User
