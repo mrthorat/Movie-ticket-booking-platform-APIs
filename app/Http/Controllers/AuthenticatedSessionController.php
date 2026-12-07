@@ -26,13 +26,13 @@ class AuthenticatedSessionController extends Controller
     #[Subgroup('Authentication')]
     #[Unauthenticated]
     #[ResponseFromFile('storage/responses/auth.login.json', 200)]
-    #[ResponseExample('{"status": false, "message": "Please enter valid password.", "errors": null}', 422, 'Wrong password.')]
+    #[ResponseExample('{"status": false, "message": "Invalid credentials. Please check your email and password.", "errors": null}', 422, 'Wrong password.')]
     #[ResponseExample('{"message": "Too Many Attempts."}', 429, 'More than 10 login or register requests in a minute from one IP.')]
     public function store(LoginRequest $request): JsonResponse
     {
         $credentials = $request->validated();
         if (!Auth::attempt($credentials)) {
-            return $this->error(422, "Please enter valid password.");
+            return $this->error(422, "Invalid credentials. Please check your email and password.");
         }
 
         $user = User::where([
