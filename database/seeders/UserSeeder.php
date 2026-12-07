@@ -19,6 +19,13 @@ class UserSeeder extends Seeder
         $roles = $this->createRoles();
         $permissions = $this->createPermissions();
         $this->assignPermissionsToRoles($roles, $permissions);
+
+        // Demo accounts use the public password from the README: never in production.
+        if (app()->isProduction()) {
+            $this->command?->warn('Skipping demo users in production.');
+            return;
+        }
+
         $this->createUsers($roles);
     }
 

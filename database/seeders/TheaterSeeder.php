@@ -13,6 +13,11 @@ class TheaterSeeder extends Seeder
      */
     public function run(): void
     {
+        // Production theaters are created by admins; the factory also needs Faker, a dev-only package.
+        if (app()->isProduction()) {
+            return;
+        }
+
         Theater::factory()->count(20)->create();
     }
 }
