@@ -31,7 +31,7 @@ class SeatController extends Controller
      */
     public function index(Theater $theater, Screen $screen): JsonResponse
     {
-        $this->authorize('viewAny', Seat::class);
+        $this->authorize('viewAny', [Seat::class, $theater]);
 
         return $this->success(
             data: SeatResource::collection(
@@ -52,7 +52,7 @@ class SeatController extends Controller
      */
     public function store(StoreSeatRequest $request, Theater $theater, Screen $screen): JsonResponse
     {
-        $this->authorize('create', Seat::class);
+        $this->authorize('create', [Seat::class, $theater]);
 
         $now = now();
         $seats = collect($request->validated('seats'))

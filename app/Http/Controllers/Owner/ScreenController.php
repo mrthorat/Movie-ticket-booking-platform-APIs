@@ -25,7 +25,7 @@ class ScreenController extends Controller
      */
     public function index(Theater $theater): JsonResponse
     {
-        $this->authorize('viewAny', Screen::class);
+        $this->authorize('viewAny', [Screen::class, $theater]);
 
         $list = $theater->screens()
             ->paginate(20);
@@ -42,7 +42,7 @@ class ScreenController extends Controller
      */
     public function store(Theater $theater, StoreScreenRequest $request): JsonResponse
     {
-        $this->authorize('create', Screen::class);
+        $this->authorize('create', [Screen::class, $theater]);
 
         $inputs = $request->validated();
         $inputs['theater_id'] = $theater->id;

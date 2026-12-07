@@ -28,7 +28,7 @@ class MovieShowController extends Controller
      */
     public function index(Theater $theater, Screen $screen): JsonResponse
     {
-        $this->authorize('viewAny',  MovieShow::class);
+        $this->authorize('viewAny',  [MovieShow::class, $theater]);
 
         $list =  $screen->shows()
             ->latest()
@@ -48,7 +48,7 @@ class MovieShowController extends Controller
      */
     public function store(Theater $theater, Screen $screen, StoreMovieShowRequest $request): JsonResponse
     {
-        $this->authorize('create', MovieShow::class);
+        $this->authorize('create', [MovieShow::class, $theater]);
 
         $movieShow = MovieShow::create($request->validated());
         return $this->success(
