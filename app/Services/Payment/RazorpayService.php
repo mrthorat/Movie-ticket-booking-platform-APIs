@@ -25,7 +25,7 @@ class RazorpayService implements PaymentGatewayInterface
     public function createOrder(Booking $booking): RazorpayOrder
     {
         return (object) $this->gateway->order->create([
-            'amount' => (int) ($booking->total_amount * 100), // amount in paise (100 paise = 1 rupee)
+            'amount' => (int) round($booking->total_amount * 100), // amount in paise (100 paise = 1 rupee)
             'currency' => 'INR',
             'receipt' => $booking->code,
         ]);
