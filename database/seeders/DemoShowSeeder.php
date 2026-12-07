@@ -8,6 +8,7 @@ use App\Models\MovieShow;
 use App\Models\Screen;
 use App\Models\Seat;
 use App\Models\Theater;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 use RuntimeException;
 
@@ -43,6 +44,12 @@ class DemoShowSeeder extends Seeder
 
         $theater = Theater::query()->first()
             ?? throw new RuntimeException('No theater found. Run TheaterSeeder first.');
+
+        $owner = User::where('email', 'theater.owner@portal.me')->first();
+        
+        $owner && $theater->owners()->syncWithoutDetaching([
+            $owner->id => ['assigned_by' => User::where('email', 'admin2@portal.me')->value('id')]
+        ]);
 
         $movie = $this->movie();
         $screen = $this->screen($theater);
