@@ -39,12 +39,6 @@ class PaymentController extends Controller
         $booking = Booking::where('code', $request->booking_code)
             ->where('user_id', auth()->id())
             ->firstOrFail();
-        if($booking->status !== Booking::STATUS_RESERVED) {
-            return $this->error(
-                message: 'This booking is not in payable state. Status: ' . $booking->status,
-                statusCode: 422
-            );
-        }
 
         $orderData = $this->service->initiate($booking);
 

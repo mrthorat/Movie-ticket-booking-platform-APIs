@@ -1,5 +1,6 @@
 <?php
 
+use App\Exceptions\Booking\BookingNotPayableException;
 use App\Exceptions\Booking\SeatUnavailableException;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
@@ -125,6 +126,16 @@ return Application::configure(basePath: dirname(__DIR__))
                 'message' => $exception->getMessage(),
                 'errors' => null
             ], 409);
+        });
+
+        // ── 422 Booking not payable ───────────────────────────────────────────
+        // Fired when the booking is not in a payable state.
+        $exceptions->render(function (BookingNotPayableException $exception) {
+            return response()->json([
+                'status' => false,
+                'message' => $exception->getMessage(),
+                'errors' => null
+            ], 422);
         });
 
         // ── 500 Fallback ─────────────────────────────────────────────────────

@@ -2,6 +2,7 @@
 
 namespace App\Services\Payment;
 
+use App\Exceptions\Booking\BookingNotPayableException;
 use App\Models\Booking;
 use App\Models\BookingSeat;
 use App\Models\Payment;
@@ -26,33 +27,56 @@ class PaymentService
      */
     public function initiate(Booking $booking): array
     {
-        if ($booking->status !== Booking::STATUS_RESERVED)
-        {
-            throw new RuntimeException(
-                "Booking {$booking->code} is not a playable state."
-            );
-        }
+        return DB::transaction(function () use ($booking) {
 
-        $order = $this->gateway->createOrder($booking);
+            $booking = Booking::whereKey($booking->id)
+                ->lockForUpdate()
+                ->firstOrFail();
 
-        Payment::create([
-            'booking_id' => $booking->id,
-            'gateway' => 'razorpay',
-            'gateway_order_id' => $order->id,
-            'amount' => $booking->total_amount,
-            'currency' => 'INR',
-            'status' => Payment::STATUS_INITIATED,
-        ]);
+            if (!in_array($booking->status, Booking::ACTIVE_STATUSES)) {
+                throw new BookingNotPayableException($booking->code);
+            }
 
-        $booking->update(['status' => Booking::STATUS_PAYMENT_PENDING]);
+            if ($booking->status === Booking::STATUS_PAYMENT_PENDING)
+            {
+                $payment = $booking->payments()
+                    ->where('status', Payment::STATUS_INITIATED)
+                    ->latest('id')
+                    ->first();
+                if (!$payment) {
+                    throw new RuntimeException('No initiated payment found for booking: ' . $booking->id);
+                }
 
-        return [
-            'gateway_order_id' => $order->id,
-            'amount' => $order->amount,
-            'currency' => $order->currency,
-            'key_id' => config('razorpay.key_id'),
-            'booking_code' => $booking->code,
-        ];
+                return [
+                    'gateway_order_id' => $payment->gateway_order_id,
+                    'amount' => (int) round($payment->amount * 100),
+                    'currency' => $payment->currency,
+                    'key_id' => config('razorpay.key_id'),
+                    'booking_code' => $booking->code,
+                ];
+            }
+
+            $order = $this->gateway->createOrder($booking);
+    
+            Payment::create([
+                'booking_id' => $booking->id,
+                'gateway' => 'razorpay',
+                'gateway_order_id' => $order->id,
+                'amount' => $booking->total_amount,
+                'currency' => 'INR',
+                'status' => Payment::STATUS_INITIATED,
+            ]);
+            
+            $booking->update(['status' => Booking::STATUS_PAYMENT_PENDING]);
+
+            return [
+                'gateway_order_id' => $order?->id,
+                'amount' => (int) round($order?->amount),
+                'currency' => $order?->currency,
+                'key_id' => config('razorpay.key_id'),
+                'booking_code' => $booking->code,
+            ];
+        });
     }
 
     /**
